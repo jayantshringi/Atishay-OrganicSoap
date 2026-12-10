@@ -49,6 +49,7 @@ export default function ProductDetailPage() {
   const [reviewComment, setReviewComment] = useState('');
   const [submittingReview, setSubmittingReview] = useState(false);
   const [reviewSuccessMessage, setReviewSuccessMessage] = useState('');
+  const [reviewErrorMessage, setReviewErrorMessage] = useState('');
 
   useEffect(() => {
     async function loadProductData() {
@@ -80,9 +81,13 @@ export default function ProductDetailPage() {
 
   const handleReviewSubmit = async (e) => {
     e.preventDefault();
-    if (!reviewComment.trim()) return;
+    if (reviewComment.trim().length < 3) {
+      setReviewErrorMessage('Please enter at least 3 characters for your review.');
+      return;
+    }
 
     setSubmittingReview(true);
+    setReviewErrorMessage('');
     try {
       const res = await productsAPI.addReview(product.id, {
         rating: reviewRating,
@@ -99,6 +104,9 @@ export default function ProductDetailPage() {
       }
     } catch (err) {
       console.error('Review submit failed:', err);
+      setReviewErrorMessage(
+        err.response?.data?.error || 'Could not submit your review right now. Please try again.'
+      );
     } finally {
       setSubmittingReview(false);
     }
@@ -156,6 +164,7 @@ export default function ProductDetailPage() {
                   src={galleryImages[selectedImage]}
                   alt={product.name}
                   fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-contain drop-shadow-xl"
                   priority
                 />
@@ -176,6 +185,9 @@ export default function ProductDetailPage() {
               {galleryImages.map((img, idx) => (
                 <button
                   key={idx}
+                  type="button"
+                  aria-label={`View image ${idx + 1} of ${product.name}`}
+                  aria-pressed={selectedImage === idx}
                   onClick={() => setSelectedImage(idx)}
                   className={`relative w-20 h-20 rounded-xl overflow-hidden border-2 transition-all ${
                     selectedImage === idx
@@ -183,7 +195,13 @@ export default function ProductDetailPage() {
                       : 'border-cream-dark opacity-70 hover:opacity-100'
                   }`}
                 >
-                  <Image src={img} alt={`Thumbnail ${idx + 1}`} fill className="object-cover" />
+                  <Image
+                    src={img}
+                    alt={`${product.name} view ${idx + 1}`}
+                    fill
+                    sizes="80px"
+                    className="object-cover"
+                  />
                 </button>
               ))}
             </div>
@@ -378,9 +396,15 @@ export default function ProductDetailPage() {
           </h3>
 
           {reviewSuccessMessage && (
-            <div className="p-4 bg-status-success/10 border border-status-success/30 rounded-large text-xs text-status-success font-poppins font-semibold mb-4 flex items-center gap-2">
-              <Check className="w-4 h-4" />
+            <div role="status" className="p-4 bg-status-success/10 border border-status-success/30 rounded-large text-xs text-status-success font-poppins font-semibold mb-4 flex items-center gap-2">
+              <Check className="w-4 h-4" aria-hidden="true" />
               <span>{reviewSuccessMessage}</span>
+            </div>
+          )}
+
+          {reviewErrorMessage && (
+            <div role="alert" className="p-4 bg-status-error/10 border border-status-error/30 rounded-large text-xs text-status-error font-poppins font-semibold mb-4">
+              {reviewErrorMessage}
             </div>
           )}
 
