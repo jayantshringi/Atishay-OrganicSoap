@@ -224,9 +224,24 @@ export const productsAPI = {
       if (params.category && params.category !== 'all') {
         list = list.filter(p => p.category === params.category);
       }
+      if (params.skinType && params.skinType !== 'all') {
+        const skin = params.skinType.toLowerCase();
+        list = list.filter(p => p.skinType === skin || p.skinType === 'all');
+      }
+      if (params.minPrice !== undefined && params.minPrice !== '') {
+        list = list.filter(p => p.price >= Number(params.minPrice));
+      }
+      if (params.maxPrice !== undefined && params.maxPrice !== '') {
+        list = list.filter(p => p.price <= Number(params.maxPrice));
+      }
       if (params.search) {
         const q = params.search.toLowerCase();
-        list = list.filter(p => p.name.toLowerCase().includes(q) || p.shortDescription.toLowerCase().includes(q));
+        list = list.filter(
+          p =>
+            p.name.toLowerCase().includes(q) ||
+            p.shortDescription.toLowerCase().includes(q) ||
+            p.ingredients?.some(ing => ing.toLowerCase().includes(q))
+        );
       }
       if (params.sort === 'price_asc') {
         list.sort((a, b) => a.price - b.price);
