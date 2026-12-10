@@ -2,6 +2,9 @@
 
 'use client';
 
+/**
+ * @param {{ size?: 'sm' | 'md' | 'lg' | 'xl'; text?: string | null; color?: 'primary' | 'secondary' | 'cream'; className?: string }} props
+ */
 export default function Spinner({
   size = 'md',
   text = null,

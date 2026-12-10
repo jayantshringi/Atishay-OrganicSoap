@@ -224,9 +224,24 @@ export const productsAPI = {
       if (params.category && params.category !== 'all') {
         list = list.filter(p => p.category === params.category);
       }
+      if (params.skinType && params.skinType !== 'all') {
+        const skin = params.skinType.toLowerCase();
+        list = list.filter(p => p.skinType === skin || p.skinType === 'all');
+      }
+      if (params.minPrice !== undefined && params.minPrice !== '') {
+        list = list.filter(p => p.price >= Number(params.minPrice));
+      }
+      if (params.maxPrice !== undefined && params.maxPrice !== '') {
+        list = list.filter(p => p.price <= Number(params.maxPrice));
+      }
       if (params.search) {
         const q = params.search.toLowerCase();
-        list = list.filter(p => p.name.toLowerCase().includes(q) || p.shortDescription.toLowerCase().includes(q));
+        list = list.filter(
+          p =>
+            p.name.toLowerCase().includes(q) ||
+            p.shortDescription.toLowerCase().includes(q) ||
+            p.ingredients?.some(ing => ing.toLowerCase().includes(q))
+        );
       }
       if (params.sort === 'price_asc') {
         list.sort((a, b) => a.price - b.price);
@@ -336,18 +351,65 @@ export const quizAPI = {
       return await api.post('/quiz', data);
     } catch {
       const skinType = (data.skinType || 'combination').toLowerCase();
-      let matched = DEMO_PRODUCTS[3];
-      if (skinType === 'oily' || (data.concerns && data.concerns.includes('acne'))) {
-        matched = DEMO_PRODUCTS[1];
-      } else if (skinType === 'dry' || (data.concerns && data.concerns.includes('hydration'))) {
-        matched = DEMO_PRODUCTS[0];
-      } else if (skinType === 'sensitive') {
-        matched = DEMO_PRODUCTS[2];
+      const concerns = Array.isArray(data.concerns) ? data.concerns : [];
+      const primaryConcern = (concerns[0] || '').toLowerCase();
+      const allergens = Array.isArray(data.allergens)
+        ? data.allergens.filter((a) => typeof a === 'string' && a.trim().toLowerCase() !== 'none')
+        : [];
+
+      const allergenKeywords = {
+        nuts: ['almond', 'walnut', 'nut'],
+        turmeric: ['turmeric', 'haldi'],
+        lavender: ['lavender', 'essential oil'],
+      };
+
+      const safeProducts = DEMO_PRODUCTS.filter((p) => {
+        if (allergens.length === 0) return true;
+        return !p.ingredients.some((ing) => {
+          const ingLower = ing.toLowerCase();
+          return allergens.some((a) => {
+            const kws = allergenKeywords[a.trim().toLowerCase()] || [a.trim().toLowerCase()];
+            return kws.some((kw) => ingLower.includes(kw));
+          });
+        });
+      });
+
+      if (safeProducts.length === 0) {
+        return {
+          data: {
+            success: true,
+            matchedProduct: null,
+            recommendedProducts: [],
+            needsCustomFormulation: true,
+            skinProfile: data,
+            recommendationNote:
+              'Your selected sensitivities overlap with our standard bars. Use our custom formulator for a 100% allergen-free bar.'
+          }
+        };
       }
+
+      let matched = safeProducts[0];
+      if (primaryConcern.includes('acne') || skinType === 'oily') {
+        matched = safeProducts.find((p) => p.category === 'acne') || safeProducts[0];
+      } else if (primaryConcern.includes('hydration') || skinType === 'dry') {
+        matched = safeProducts.find((p) => p.category === 'hydration') || safeProducts[0];
+      } else if (primaryConcern.includes('sensitiv') || skinType === 'sensitive') {
+        matched = safeProducts.find((p) => p.category === 'sensitive') || safeProducts[0];
+      } else if (primaryConcern.includes('radiance')) {
+        matched = safeProducts.find((p) => p.category === 'radiance') || safeProducts[0];
+      }
+
+      const recommendedProducts = [
+        matched,
+        ...safeProducts.filter((p) => p.id !== matched.id),
+      ].slice(0, 3);
+
       return {
         data: {
           success: true,
           matchedProduct: matched,
+          recommendedProducts,
+          needsCustomFormulation: false,
           skinProfile: data,
           recommendationNote: `Personalized recommendation matched for your ${skinType} skin profile.`
         }

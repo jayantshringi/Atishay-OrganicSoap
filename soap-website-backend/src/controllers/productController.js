@@ -191,7 +191,7 @@ let REVIEWS_STORE = [
 // Controller methods
 const getProducts = async (req, res) => {
   try {
-    const { category, skinType, search, sort = 'featured', page = 1, limit = 12 } = req.query;
+    const { category, skinType, minPrice, maxPrice, search, sort = 'featured', page = 1, limit = 12 } = req.query;
 
     let productsList = SEED_PRODUCTS;
 
@@ -236,8 +236,25 @@ const getProducts = async (req, res) => {
     }
     
     // Skin type filter
-    if (skinType) {
-      filtered = filtered.filter(p => p.skinType.toLowerCase() === skinType.toLowerCase());
+    if (skinType && skinType !== 'all') {
+      const targetSkin = skinType.toLowerCase();
+      filtered = filtered.filter(
+        p => p.skinType.toLowerCase() === targetSkin || p.skinType.toLowerCase() === 'all'
+      );
+    }
+
+    // Price range filter
+    if (minPrice !== undefined && minPrice !== '') {
+      const min = Number(minPrice);
+      if (!Number.isNaN(min)) {
+        filtered = filtered.filter(p => p.price >= min);
+      }
+    }
+    if (maxPrice !== undefined && maxPrice !== '') {
+      const max = Number(maxPrice);
+      if (!Number.isNaN(max)) {
+        filtered = filtered.filter(p => p.price <= max);
+      }
     }
 
     // Search query filter (matches name, tagline, description, ingredients)

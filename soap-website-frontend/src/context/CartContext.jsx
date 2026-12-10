@@ -13,11 +13,15 @@ const CartContext = createContext({
   discount: 0,
   coupon: null,
   total: 0,
-  addToCart: () => {},
-  updateQuantity: () => {},
-  removeItem: () => {},
+  /** @param {any} _product @param {number} [_quantity] @param {Record<string, any>} [_options] */
+  addToCart: (_product, _quantity = 1, _options = {}) => {},
+  /** @param {string} _itemId @param {number} _newQuantity */
+  updateQuantity: (_itemId, _newQuantity) => {},
+  /** @param {string} _itemId */
+  removeItem: (_itemId) => {},
   clearCart: () => {},
-  applyCoupon: async () => {},
+  /** @param {string} _code */
+  applyCoupon: async (_code) => {},
   removeCoupon: () => {},
   refreshCart: () => {}
 });
@@ -82,9 +86,11 @@ export function CartProvider({ children }) {
     }
   }, [coupon, isLoaded]);
 
-  // Derived calculations
-  const itemCount = items.reduce((sum, item) => sum + (item.quantity || 1), 0);
-  const subtotal = items.reduce((sum, item) => sum + ((Number(item.price) || 399) * (item.quantity || 1)), 0);
+  // Derived calculations (integer-safe rounding)
+  const itemCount = items.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0);
+  const subtotal = Math.round(
+    items.reduce((sum, item) => sum + ((Number(item.price) || 399) * (Number(item.quantity) || 1)), 0)
+  );
   const shipping = items.length === 0 ? 0 : (subtotal >= 499 ? 0 : 49);
 
   let discount = 0;
@@ -131,12 +137,14 @@ export function CartProvider({ children }) {
   };
 
   const updateQuantity = (itemId, newQuantity) => {
-    if (newQuantity <= 0) {
+    const qty = Math.floor(Number(newQuantity));
+    if (Number.isNaN(qty) || qty <= 0) {
       removeItem(itemId);
       return;
     }
+    const clampedQty = Math.min(20, qty);
     setItems((prev) =>
-      prev.map((item) => (item.id === itemId ? { ...item, quantity: newQuantity } : item))
+      prev.map((item) => (item.id === itemId ? { ...item, quantity: clampedQty } : item))
     );
   };
 

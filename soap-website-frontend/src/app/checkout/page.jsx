@@ -42,6 +42,7 @@ export default function CheckoutPage() {
 
   const [placingOrder, setPlacingOrder] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const [fieldErrors, setFieldErrors] = useState({});
 
   // Pre-fill user data if logged in
   useEffect(() => {
@@ -64,6 +65,41 @@ export default function CheckoutPage() {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (fieldErrors[name]) {
+      setFieldErrors((prev) => {
+        const next = { ...prev };
+        delete next[name];
+        return next;
+      });
+    }
+  };
+
+  const validateCheckoutForm = () => {
+    const errors = {};
+    const trimmedName = formData.fullName.trim();
+    const cleanedPhone = formData.phone.replace(/[\s-]/g, '');
+    const cleanedPin = formData.postalCode.trim();
+    const trimmedEmail = formData.email.trim();
+
+    if (trimmedName.length < 2) {
+      errors.fullName = 'Enter a valid recipient name (at least 2 characters).';
+    }
+    if (!/^[6-9]\d{9}$/.test(cleanedPhone)) {
+      errors.phone = 'Enter a valid 10-digit Indian mobile number.';
+    }
+    if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      errors.email = 'Enter a valid email address.';
+    }
+    if (formData.addressLine1.trim().length < 5) {
+      errors.addressLine1 = 'Enter your complete house, flat, or street address.';
+    }
+    if (formData.city.trim().length < 2) {
+      errors.city = 'Enter a valid city name.';
+    }
+    if (!/^\d{6}$/.test(cleanedPin)) {
+      errors.postalCode = 'Enter a valid 6-digit Indian PIN code.';
+    }
+    return errors;
   };
 
   const handlePlaceOrder = async (e) => {
@@ -73,8 +109,10 @@ export default function CheckoutPage() {
       return;
     }
 
-    if (!formData.fullName || !formData.phone || !formData.addressLine1 || !formData.city || !formData.postalCode) {
-      setErrorMessage('Please fill in all required shipping address fields.');
+    const errors = validateCheckoutForm();
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      setErrorMessage('Please fix the highlighted delivery fields before placing your order.');
       return;
     }
 
@@ -175,69 +213,110 @@ export default function CheckoutPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-poppins font-bold text-charcoal mb-1">
+                <label htmlFor="checkout-fullName" className="block text-xs font-poppins font-bold text-charcoal mb-1">
                   Recipient Full Name *
                 </label>
                 <input
+                  id="checkout-fullName"
                   type="text"
                   name="fullName"
                   required
                   value={formData.fullName}
                   onChange={handleChange}
+                  aria-invalid={Boolean(fieldErrors.fullName)}
+                  aria-describedby={fieldErrors.fullName ? 'err-fullName' : undefined}
                   placeholder="e.g. Priya Mehta"
-                  className="w-full px-3.5 py-2.5 text-xs font-inter rounded-large bg-cream/50 border border-primary/20 focus:outline-none focus:border-primary text-charcoal"
+                  className={`w-full px-3.5 py-2.5 text-xs font-inter rounded-large bg-cream/50 border focus:outline-none text-charcoal ${
+                    fieldErrors.fullName ? 'border-status-error focus:border-status-error' : 'border-primary/20 focus:border-primary'
+                  }`}
                 />
+                {fieldErrors.fullName && (
+                  <p id="err-fullName" role="alert" className="text-[11px] text-status-error mt-1 font-inter">
+                    {fieldErrors.fullName}
+                  </p>
+                )}
               </div>
 
               <div>
-                <label className="block text-xs font-poppins font-bold text-charcoal mb-1">
+                <label htmlFor="checkout-phone" className="block text-xs font-poppins font-bold text-charcoal mb-1">
                   Contact Phone Number *
                 </label>
                 <input
+                  id="checkout-phone"
                   type="tel"
                   name="phone"
                   required
                   value={formData.phone}
                   onChange={handleChange}
+                  aria-invalid={Boolean(fieldErrors.phone)}
+                  aria-describedby={fieldErrors.phone ? 'err-phone' : undefined}
                   placeholder="e.g. 9876543210"
-                  className="w-full px-3.5 py-2.5 text-xs font-inter rounded-large bg-cream/50 border border-primary/20 focus:outline-none focus:border-primary text-charcoal"
+                  className={`w-full px-3.5 py-2.5 text-xs font-inter rounded-large bg-cream/50 border focus:outline-none text-charcoal ${
+                    fieldErrors.phone ? 'border-status-error focus:border-status-error' : 'border-primary/20 focus:border-primary'
+                  }`}
                 />
+                {fieldErrors.phone && (
+                  <p id="err-phone" role="alert" className="text-[11px] text-status-error mt-1 font-inter">
+                    {fieldErrors.phone}
+                  </p>
+                )}
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-poppins font-bold text-charcoal mb-1">
+                <label htmlFor="checkout-email" className="block text-xs font-poppins font-bold text-charcoal mb-1">
                   Email Address (for order tracking notifications)
                 </label>
                 <input
+                  id="checkout-email"
                   type="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
+                  aria-invalid={Boolean(fieldErrors.email)}
+                  aria-describedby={fieldErrors.email ? 'err-email' : undefined}
                   placeholder="e.g. priya@example.com"
-                  className="w-full px-3.5 py-2.5 text-xs font-inter rounded-large bg-cream/50 border border-primary/20 focus:outline-none focus:border-primary text-charcoal"
+                  className={`w-full px-3.5 py-2.5 text-xs font-inter rounded-large bg-cream/50 border focus:outline-none text-charcoal ${
+                    fieldErrors.email ? 'border-status-error focus:border-status-error' : 'border-primary/20 focus:border-primary'
+                  }`}
                 />
+                {fieldErrors.email && (
+                  <p id="err-email" role="alert" className="text-[11px] text-status-error mt-1 font-inter">
+                    {fieldErrors.email}
+                  </p>
+                )}
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-poppins font-bold text-charcoal mb-1">
+                <label htmlFor="checkout-address1" className="block text-xs font-poppins font-bold text-charcoal mb-1">
                   House / Flat / Street Address Line 1 *
                 </label>
                 <input
+                  id="checkout-address1"
                   type="text"
                   name="addressLine1"
                   required
                   value={formData.addressLine1}
                   onChange={handleChange}
+                  aria-invalid={Boolean(fieldErrors.addressLine1)}
+                  aria-describedby={fieldErrors.addressLine1 ? 'err-addressLine1' : undefined}
                   placeholder="e.g. Flat 402, Lotus Residency, MG Road"
-                  className="w-full px-3.5 py-2.5 text-xs font-inter rounded-large bg-cream/50 border border-primary/20 focus:outline-none focus:border-primary text-charcoal"
+                  className={`w-full px-3.5 py-2.5 text-xs font-inter rounded-large bg-cream/50 border focus:outline-none text-charcoal ${
+                    fieldErrors.addressLine1 ? 'border-status-error focus:border-status-error' : 'border-primary/20 focus:border-primary'
+                  }`}
                 />
+                {fieldErrors.addressLine1 && (
+                  <p id="err-addressLine1" role="alert" className="text-[11px] text-status-error mt-1 font-inter">
+                    {fieldErrors.addressLine1}
+                  </p>
+                )}
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-poppins font-bold text-charcoal mb-1">
+                <label htmlFor="checkout-address2" className="block text-xs font-poppins font-bold text-charcoal mb-1">
                   Landmark / Colony (optional)
                 </label>
                 <input
+                  id="checkout-address2"
                   type="text"
                   name="addressLine2"
                   value={formData.addressLine2}
@@ -248,33 +327,54 @@ export default function CheckoutPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-poppins font-bold text-charcoal mb-1">
+                <label htmlFor="checkout-city" className="block text-xs font-poppins font-bold text-charcoal mb-1">
                   City *
                 </label>
                 <input
+                  id="checkout-city"
                   type="text"
                   name="city"
                   required
                   value={formData.city}
                   onChange={handleChange}
+                  aria-invalid={Boolean(fieldErrors.city)}
+                  aria-describedby={fieldErrors.city ? 'err-city' : undefined}
                   placeholder="e.g. Mumbai"
-                  className="w-full px-3.5 py-2.5 text-xs font-inter rounded-large bg-cream/50 border border-primary/20 focus:outline-none focus:border-primary text-charcoal"
+                  className={`w-full px-3.5 py-2.5 text-xs font-inter rounded-large bg-cream/50 border focus:outline-none text-charcoal ${
+                    fieldErrors.city ? 'border-status-error focus:border-status-error' : 'border-primary/20 focus:border-primary'
+                  }`}
                 />
+                {fieldErrors.city && (
+                  <p id="err-city" role="alert" className="text-[11px] text-status-error mt-1 font-inter">
+                    {fieldErrors.city}
+                  </p>
+                )}
               </div>
 
               <div>
-                <label className="block text-xs font-poppins font-bold text-charcoal mb-1">
+                <label htmlFor="checkout-postalCode" className="block text-xs font-poppins font-bold text-charcoal mb-1">
                   Pincode / Postal Code *
                 </label>
                 <input
+                  id="checkout-postalCode"
                   type="text"
                   name="postalCode"
                   required
+                  maxLength={6}
                   value={formData.postalCode}
                   onChange={handleChange}
+                  aria-invalid={Boolean(fieldErrors.postalCode)}
+                  aria-describedby={fieldErrors.postalCode ? 'err-postalCode' : undefined}
                   placeholder="e.g. 400001"
-                  className="w-full px-3.5 py-2.5 text-xs font-inter rounded-large bg-cream/50 border border-primary/20 focus:outline-none focus:border-primary text-charcoal"
+                  className={`w-full px-3.5 py-2.5 text-xs font-inter rounded-large bg-cream/50 border focus:outline-none text-charcoal ${
+                    fieldErrors.postalCode ? 'border-status-error focus:border-status-error' : 'border-primary/20 focus:border-primary'
+                  }`}
                 />
+                {fieldErrors.postalCode && (
+                  <p id="err-postalCode" role="alert" className="text-[11px] text-status-error mt-1 font-inter">
+                    {fieldErrors.postalCode}
+                  </p>
+                )}
               </div>
             </div>
           </div>
