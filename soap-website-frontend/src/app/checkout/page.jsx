@@ -386,7 +386,7 @@ export default function CheckoutPage() {
           </button>
 
           <p className="text-[11px] text-charcoal-muted text-center font-inter">
-            By placing your order, you agree to Atishay's standard organic skincare terms and return policy.
+            By placing your order, you agree to Atishay&apos;s standard organic skincare terms and return policy.
           </p>
         </div>
       </form>
