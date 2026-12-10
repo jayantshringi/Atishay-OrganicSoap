@@ -52,7 +52,7 @@ export function CartProvider({ children }) {
               price: 399,
               compareAtPrice: 499,
               quantity: 1,
-              image: '/images/products/aloe-vera.jpg',
+              image: '/images/products/aloe-vera.webp',
               category: 'hydration'
             }
           ]);
@@ -126,7 +126,7 @@ export function CartProvider({ children }) {
             name: product.name || 'Organic Artisan Soap',
             price: Number(product.price) || 399,
             compareAtPrice: product.compareAtPrice || null,
-            image: product.image || '/images/products/aloe-vera.jpg',
+            image: product.image || '/images/products/aloe-vera.webp',
             category: product.category || 'botanical',
             quantity: Math.max(1, quantity),
             options

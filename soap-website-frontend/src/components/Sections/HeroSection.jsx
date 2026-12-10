@@ -159,7 +159,7 @@ export default function HeroSection() {
               {/* Banner Container */}
               <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border-2 border-white/90 bg-white/95">
                 <Image
-                  src="/images/hero-soap-banner.jpg"
+                  src="/images/hero-soap-banner.webp"
                   alt="Atishay Organic Soaps - Haldi & Neem Clarifying Bar"
                   width={1024}
                   height={682}

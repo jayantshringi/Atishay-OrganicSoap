@@ -16,7 +16,7 @@ let IN_MEMORY_ORDERS = [
         name: 'Aloe Vera & Shea Intense Hydration Bar',
         price: 399,
         quantity: 2,
-        image: '/images/products/aloe-vera.jpg'
+        image: '/images/products/aloe-vera.webp'
       }
     ],
     subtotal: 798,
@@ -108,7 +108,7 @@ const createOrder = async (req, res) => {
           name: customFormula?.name || 'Custom Artisanal Organic Soap',
           price: finalPrice,
           quantity: 1,
-          image: '/images/products/aloe-vera.jpg'
+          image: '/images/products/aloe-vera.webp'
         }
       ],
       subtotal: calcSubtotal,

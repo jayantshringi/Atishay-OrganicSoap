@@ -17,10 +17,10 @@ const SEED_PRODUCTS = [
     rating: 4.9,
     numReviews: 38,
     stock: 25,
-    image: '/images/products/aloe-vera.jpg',
+    image: '/images/products/aloe-vera.webp',
     images: [
-      '/images/products/aloe-vera.jpg',
-      '/images/products/turmeric-haldi.jpg'
+      '/images/products/aloe-vera.webp',
+      '/images/products/turmeric-haldi.webp'
     ],
     shortDescription: 'Formulated for dry and parched skin, this melt-and-pour glycerine bar locks in 24-hour hydration without greasy residue.',
     description: 'Enriched with cold-pressed organic aloe vera leaf juice and unrefined African shea butter. Our botanical infusion replenishes moisture barriers while gently cleansing away environmental impurities. Pure vegetable glycerine ensures moisture retention and a smooth, creamy lather.',
@@ -52,10 +52,10 @@ const SEED_PRODUCTS = [
     rating: 4.8,
     numReviews: 52,
     stock: 30,
-    image: '/images/products/turmeric-haldi.jpg',
+    image: '/images/products/turmeric-haldi.webp',
     images: [
-      '/images/products/turmeric-haldi.jpg',
-      '/images/products/aloe-vera.jpg'
+      '/images/products/turmeric-haldi.webp',
+      '/images/products/aloe-vera.webp'
     ],
     shortDescription: 'Wild Kasturi turmeric and organic neem leaf extract work synergistically to purify pores and prevent breakouts.',
     description: 'Crafted with potent Kasturi Manjal (wild turmeric) known for non-staining antimicrobial brilliance, and steam-distilled neem oil. This bar regulates sebum production, calms active breakouts, and clarifies congested pores while preserving essential skin lipids.',
@@ -87,8 +87,8 @@ const SEED_PRODUCTS = [
     rating: 4.8,
     numReviews: 60,
     stock: 35,
-    image: '/images/products/sandalwood-chandan.png',
-    images: ['/images/products/sandalwood-chandan.png'],
+    image: '/images/products/sandalwood-chandan.webp',
+    images: ['/images/products/sandalwood-chandan.webp'],
     shortDescription: 'Calming Mysore Chandan formulation designed to soothe irritation and provide a delicate, lingering woody aroma.',
     description: 'Experience the cooling and calming effects of authentic Mysore Sandalwood. This gentle formulation is perfect for sensitive skin types, helping to reduce redness and inflammation while delivering a classic, soothing woody fragrance.',
     ingredients: [
@@ -118,8 +118,8 @@ const SEED_PRODUCTS = [
     rating: 4.9,
     numReviews: 45,
     stock: 20,
-    image: '/images/products/saffron-kesar.jpg',
-    images: ['/images/products/saffron-kesar.jpg'],
+    image: '/images/products/saffron-kesar.webp',
+    images: ['/images/products/saffron-kesar.webp'],
     shortDescription: 'Infused with pure Kashmiri Kesar to gently lighten blemishes and promote a luminous complexion.',
     description: 'Our luxurious Saffron Kesar Soap is handcrafted with premium Kashmiri Saffron strands. Known for its skin-brightening properties, kesar naturally improves skin texture and evens out tone, while our pure vegetable glycerine base ensures your skin remains deeply moisturized.',
     ingredients: [
