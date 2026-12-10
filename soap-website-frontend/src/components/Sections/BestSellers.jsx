@@ -2,17 +2,18 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { Award, ArrowRight } from 'lucide-react';
 import ProductCard from '@/components/ProductCard';
 import Spinner from '@/components/Spinner';
 import { productsAPI, DEMO_PRODUCTS } from '@/services/api';
+import { useGsapContext, revealOnScroll } from '@/lib/gsap';
 
 export default function BestSellers() {
   const [products, setProducts] = useState(DEMO_PRODUCTS.slice(0, 2));
   const [loading, setLoading] = useState(false);
+  const sectionRef = useRef(null);
 
   useEffect(() => {
     async function loadBestSellers() {
@@ -34,19 +35,38 @@ export default function BestSellers() {
     loadBestSellers();
   }, []);
 
+  useGsapContext(
+    sectionRef,
+    () => {
+      revealOnScroll('[data-bs-header]', {
+        trigger: sectionRef.current,
+        y: 22,
+        duration: 0.6,
+      });
+      revealOnScroll('[data-bs-card]', {
+        trigger: '[data-bs-grid]',
+        y: 26,
+        stagger: 0.12,
+        duration: 0.6,
+      });
+    },
+    []
+  );
+
   return (
-    <section id="bestsellers" className="py-16 sm:py-24 bg-cream relative overflow-hidden">
+    <section
+      ref={sectionRef}
+      id="bestsellers"
+      className="py-16 sm:py-24 bg-cream relative overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+        <div
+          data-bs-header
           className="text-center max-w-2xl mx-auto space-y-3"
         >
           <span className="text-secondary font-poppins font-bold uppercase tracking-wider text-xs bg-secondary/15 px-3 py-1 rounded-full border border-secondary/30 inline-flex items-center gap-1.5">
-            <Award className="w-3.5 h-3.5" />
+            <Award className="w-3.5 h-3.5" aria-hidden="true" />
             Most Loved Formulations
           </span>
           <h2 className="text-3xl sm:text-4xl font-poppins font-bold text-charcoal">
@@ -55,15 +75,20 @@ export default function BestSellers() {
           <p className="text-charcoal-light text-sm sm:text-base font-inter">
             Pure vegetable glycerine bars infused with cold-pressed botanical extracts. Each recipe is balanced to pH 5.5 for optimal skin barrier health.
           </p>
-        </motion.div>
+        </div>
 
         {/* Product Cards Responsive 2-Col Grid */}
         {loading ? (
           <Spinner size="lg" text="Loading Best Sellers..." />
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto gap-6 sm:gap-8">
+          <div
+            data-bs-grid
+            className="grid grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto gap-6 sm:gap-8"
+          >
             {products.map((product) => (
-              <ProductCard key={product.id || product.slug} product={product} />
+              <div key={product.id || product.slug} data-bs-card>
+                <ProductCard product={product} />
+              </div>
             ))}
           </div>
         )}
@@ -75,7 +100,7 @@ export default function BestSellers() {
             className="inline-flex items-center gap-2 text-sm font-poppins font-bold text-primary hover:text-primary-hover transition group bg-white px-6 py-3 rounded-full border border-primary/20 shadow-subtle hover:shadow-medium"
           >
             <span>Explore Complete Ayurvedic Catalog</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
           </Link>
         </div>
       </div>
