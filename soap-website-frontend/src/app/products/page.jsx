@@ -2,14 +2,14 @@
 
 'use client';
 
-import { useState, useEffect, useCallback, Suspense } from 'react';
+import { useState, useEffect, useCallback, useRef, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { motion } from 'framer-motion';
 import { Search, SlidersHorizontal, Sparkles, X } from 'lucide-react';
 import ProductCard from '@/components/ProductCard';
 import Spinner from '@/components/Spinner';
 import EmptyState from '@/components/EmptyState';
 import { productsAPI } from '@/services/api';
+import { useGsapContext, revealOnLoad } from '@/lib/gsap';
 
 const CATEGORIES = [
   { id: 'all', label: 'All Soaps' },
@@ -35,6 +35,21 @@ function ProductsContent() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchInput, setSearchInput] = useState(currentSearch);
+  const gridRef = useRef(null);
+
+  useGsapContext(
+    gridRef,
+    () => {
+      if (!loading && products.length > 0) {
+        revealOnLoad('[data-product-card]', {
+          y: 20,
+          stagger: 0.07,
+          duration: 0.5,
+        });
+      }
+    },
+    [loading, products]
+  );
 
   // Sync state with URL
   const updateUrlParams = useCallback(
@@ -190,10 +205,8 @@ function ProductsContent() {
           onAction={clearFilters}
         />
       ) : (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4 }}
+        <div
+          ref={gridRef}
           className={`grid gap-6 sm:gap-8 ${
             products.length <= 2
               ? 'grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto'
@@ -201,9 +214,11 @@ function ProductsContent() {
           }`}
         >
           {products.map((product) => (
-            <ProductCard key={product.id || product.slug} product={product} />
+            <div key={product.id || product.slug} data-product-card>
+              <ProductCard product={product} />
+            </div>
           ))}
-        </motion.div>
+        </div>
       )}
     </div>
   );
