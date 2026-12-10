@@ -5,6 +5,9 @@
 import Link from 'next/link';
 import { PackageOpen } from 'lucide-react';
 
+/**
+ * @param {{ icon?: any; title?: string; description?: string; actionText?: string | null; actionHref?: string | null; onAction?: (() => void) | null; className?: string }} props
+ */
 export default function EmptyState({
   icon: Icon = PackageOpen,
   title = 'Nothing Found',

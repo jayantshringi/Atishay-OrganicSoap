@@ -2,6 +2,9 @@
 
 'use client';
 
+/**
+ * @param {{ price?: number; compareAtPrice?: number | null; size?: 'sm' | 'md' | 'lg' | 'xl'; showBadge?: boolean; className?: string }} props
+ */
 export default function PriceTag({
   price = 399,
   compareAtPrice = null,

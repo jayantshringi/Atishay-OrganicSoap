@@ -13,11 +13,15 @@ const CartContext = createContext({
   discount: 0,
   coupon: null,
   total: 0,
-  addToCart: () => {},
-  updateQuantity: () => {},
-  removeItem: () => {},
+  /** @param {any} _product @param {number} [_quantity] @param {Record<string, any>} [_options] */
+  addToCart: (_product, _quantity = 1, _options = {}) => {},
+  /** @param {string} _itemId @param {number} _newQuantity */
+  updateQuantity: (_itemId, _newQuantity) => {},
+  /** @param {string} _itemId */
+  removeItem: (_itemId) => {},
   clearCart: () => {},
-  applyCoupon: async () => {},
+  /** @param {string} _code */
+  applyCoupon: async (_code) => {},
   removeCoupon: () => {},
   refreshCart: () => {}
 });
