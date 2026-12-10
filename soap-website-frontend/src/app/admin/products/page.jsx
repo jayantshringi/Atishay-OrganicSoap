@@ -68,7 +68,7 @@ export default function AdminProductsPage() {
                   <td className="p-4 flex items-center gap-3">
                     <div className="w-10 h-10 rounded-lg bg-cream flex items-center justify-center relative overflow-hidden shrink-0 border border-primary/10">
                       {p.image ? (
-                        <Image src={p.image} alt={p.name} fill className="object-contain" />
+                        <Image src={p.image} alt={p.name} fill sizes="40px" className="object-contain" />
                       ) : (
                         <Sparkles className="w-4 h-4 text-primary" />
                       )}

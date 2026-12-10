@@ -77,6 +77,7 @@ function RegisterFormContent() {
                   src="/images/logo.png"
                   alt="Atishay"
                   fill
+                  sizes="44px"
                   className="object-cover"
                   priority
                 />

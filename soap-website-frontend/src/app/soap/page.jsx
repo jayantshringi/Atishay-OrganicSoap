@@ -761,6 +761,7 @@ export default function ShopPage() {
                     src={quickOrderProduct.image}
                     alt={quickOrderProduct.name}
                     fill
+                    sizes="56px"
                     className="object-cover"
                   />
                 </div>
