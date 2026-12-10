@@ -191,9 +191,12 @@ export default function QuizPage() {
               Live Soap Formulation Preview
             </h3>
             <SoapPreview
-              skinType={answers.skinType}
-              texturePreference={answers.texture}
-              mainConcern={answers.concerns[0] || 'radiance'}
+              answers={{
+                skinType: answers.skinType,
+                texturePreference: answers.texture,
+                mainConcern: answers.concerns[0] || 'radiance',
+                allergies: answers.allergens.filter((a) => a !== 'none'),
+              }}
             />
             <div className="w-full bg-cream/70 rounded-xl p-3 border border-primary/10 text-center text-xs font-inter text-charcoal-light">
               <span>Selected Profile: </span>
@@ -327,9 +330,12 @@ export default function QuizPage() {
               {/* Product Visual */}
               <div className="flex flex-col items-center justify-center p-4 bg-white rounded-2xl border border-primary/10 shadow-subtle">
                 <SoapPreview
-                  skinType={answers.skinType}
-                  texturePreference={answers.texture}
-                  mainConcern={answers.concerns[0] || 'radiance'}
+                  answers={{
+                    skinType: answers.skinType,
+                    texturePreference: answers.texture,
+                    mainConcern: answers.concerns[0] || 'radiance',
+                    allergies: answers.allergens.filter((a) => a !== 'none'),
+                  }}
                 />
               </div>
 

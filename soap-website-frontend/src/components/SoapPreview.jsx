@@ -2,18 +2,21 @@
 
 'use client';
 
+import { useRef } from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
 import {
   Sparkles,
   ShieldCheck,
-  Leaf,
   Droplets,
   Feather,
   CheckCircle2,
 } from 'lucide-react';
+import { useGsapContext } from '@/lib/gsap';
 
 export default function SoapPreview({ answers = {} }) {
+  const cardRef = useRef(null);
+  const barRef = useRef(null);
+
   const {
     skinType = 'oily',
     mainConcern = 'acne',
@@ -21,6 +24,47 @@ export default function SoapPreview({ answers = {} }) {
     allergies = [],
     excludedIngredients = [],
   } = answers;
+
+  useGsapContext(
+    cardRef,
+    ({ gsap, reducedMotion }) => {
+      if (reducedMotion) {
+        gsap.set(cardRef.current, { opacity: 1, y: 0 });
+        return;
+      }
+
+      gsap.fromTo(
+        cardRef.current,
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out', clearProps: 'transform,opacity' }
+      );
+
+      if (barRef.current) {
+        gsap.to(barRef.current, {
+          y: -6,
+          duration: 3,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        });
+      }
+    },
+    []
+  );
+
+  // Subtle pulse when skinType/texture changes
+  useGsapContext(
+    cardRef,
+    ({ gsap, reducedMotion }) => {
+      if (reducedMotion || !barRef.current) return;
+      gsap.fromTo(
+        barRef.current,
+        { scale: 0.96, opacity: 0.85 },
+        { scale: 1, opacity: 1, duration: 0.35, ease: 'power2.out', clearProps: 'opacity' }
+      );
+    },
+    [skinType, texturePreference, mainConcern]
+  );
 
   // Determine skin type theme, textures & botanical formula
   const getTheme = () => {
@@ -77,13 +121,11 @@ export default function SoapPreview({ answers = {} }) {
   const allExcluded = [...(allergies || []), ...(excludedIngredients || [])];
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 15 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="bg-charcoal text-cream p-6 sm:p-7 rounded-extra shadow-large border border-primary/25 relative overflow-hidden flex flex-col justify-between min-h-[460px]"
+    <div
+      ref={cardRef}
+      className="bg-charcoal text-cream p-6 sm:p-7 rounded-extra shadow-large border border-primary/25 relative overflow-hidden flex flex-col justify-between min-h-[460px] w-full"
     >
-      {/* Background Ambient Glows (GPU-Accelerated) */}
+      {/* Background Ambient Glows */}
       <div className="absolute -top-24 -right-24 w-64 h-64 bg-secondary/25 rounded-full blur-3xl pointer-events-none animate-glow-1" />
       <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-primary/30 rounded-full blur-3xl pointer-events-none animate-glow-2" />
 
@@ -91,11 +133,11 @@ export default function SoapPreview({ answers = {} }) {
       <div className="relative z-10 space-y-1">
         <div className="flex justify-between items-center">
           <span className="text-[10px] font-poppins font-bold uppercase tracking-widest text-secondary bg-secondary/20 px-3 py-1 rounded-full border border-secondary/30 flex items-center gap-1.5">
-            <Sparkles className="w-3 h-3 text-secondary animate-pulse" />
+            <Sparkles className="w-3 h-3 text-secondary animate-pulse" aria-hidden="true" />
             Live Diagnostic Match
           </span>
           <span className="text-xs text-cream/75 font-poppins font-semibold capitalize flex items-center gap-1">
-            <Feather className="w-3 h-3 text-primary-light" />
+            <Feather className="w-3 h-3 text-primary-light" aria-hidden="true" />
             {skinType} Profile
           </span>
         </div>
@@ -105,17 +147,15 @@ export default function SoapPreview({ answers = {} }) {
         <p className="text-xs text-cream/70 font-inter">{theme.subText}</p>
       </div>
 
-      {/* 3D Realistic Translucent Soap Representation */}
+      {/* 3D Translucent Soap Representation */}
       <div className="my-6 relative flex items-center justify-center perspective-1000 py-2">
-        <motion.div
-          animate={{ y: [0, -7, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-          whileHover={{ scale: 1.05, rotateX: 6, rotateY: -6 }}
-          className={`w-60 h-38 sm:w-68 sm:h-42 rounded-extra bg-gradient-to-tr ${theme.gradient} ${theme.glow} ${theme.accentBorder} border-2 transition-all duration-700 flex flex-col justify-between p-5 relative backdrop-blur-md cursor-pointer group shadow-2xl overflow-hidden`}
+        <div
+          ref={barRef}
+          className={`w-60 h-38 sm:w-68 sm:h-42 rounded-extra bg-gradient-to-tr ${theme.gradient} ${theme.glow} ${theme.accentBorder} border-2 transition-colors duration-500 flex flex-col justify-between p-5 relative backdrop-blur-md hover:scale-105 cursor-pointer group shadow-2xl overflow-hidden will-change-transform`}
         >
           {/* Surface Lighting Sheen */}
           <div className="absolute inset-0 bg-gradient-to-br from-white/35 via-transparent to-black/20 pointer-events-none rounded-extra" />
-          
+
           {/* Subtle Organic Mica Veins */}
           <div className="absolute top-0 right-0 w-32 h-32 bg-radial from-white/20 to-transparent blur-xl pointer-events-none" />
 
@@ -132,6 +172,7 @@ export default function SoapPreview({ answers = {} }) {
                   src="/images/logo.png"
                   alt="Atishay Emblem"
                   fill
+                  sizes="16px"
                   className="object-cover"
                 />
               </div>
@@ -150,7 +191,7 @@ export default function SoapPreview({ answers = {} }) {
               Bespoke Bar
             </span>
             <span className="text-[10px] text-white/90 font-medium italic flex items-center justify-center gap-1 mt-0.5">
-              <Droplets className="w-2.5 h-2.5" />
+              <Droplets className="w-2.5 h-2.5" aria-hidden="true" />
               Target: {mainConcern}
             </span>
           </div>
@@ -160,7 +201,7 @@ export default function SoapPreview({ answers = {} }) {
             <span className="capitalize">{texturePreference} Formula</span>
             <span>125g Artisan Bar</span>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Actives & Allergens Footer */}
@@ -170,24 +211,21 @@ export default function SoapPreview({ answers = {} }) {
             Prescribed Botanical Actives:
           </span>
           <div className="flex flex-wrap gap-1.5">
-            {theme.activeBotanicals.map((item, idx) => (
-              <motion.span
+            {theme.activeBotanicals.map((item) => (
+              <span
                 key={item}
-                initial={{ scale: 0.85, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ delay: idx * 0.08 }}
                 className="text-[11px] font-medium bg-white/10 text-cream px-2.5 py-1 rounded-default border border-white/10 backdrop-blur-md flex items-center gap-1"
               >
-                <CheckCircle2 className="w-3 h-3 text-secondary" />
+                <CheckCircle2 className="w-3 h-3 text-secondary" aria-hidden="true" />
                 <span>{item}</span>
-              </motion.span>
+              </span>
             ))}
           </div>
         </div>
 
         {allExcluded.length > 0 && (
           <div className="text-[11px] text-botanical-aloe font-medium flex items-center gap-1.5 pt-1 border-t border-white/10">
-            <ShieldCheck className="w-3.5 h-3.5 text-secondary shrink-0" />
+            <ShieldCheck className="w-3.5 h-3.5 text-secondary shrink-0" aria-hidden="true" />
             <span>100% Excluded:</span>
             <span className="text-cream font-semibold capitalize truncate">
               {allExcluded.join(', ')}
@@ -195,6 +233,6 @@ export default function SoapPreview({ answers = {} }) {
           </div>
         )}
       </div>
-    </motion.div>
+    </div>
   );
 }
