@@ -2,23 +2,23 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search,
   HelpCircle,
   ChevronDown,
-  ShieldCheck,
   AlertTriangle,
   ArrowRight,
   Sparkles,
 } from 'lucide-react';
+import { useGsapContext, revealOnLoad } from '@/lib/gsap';
 
 export default function FAQPage() {
   const [openIndex, setOpenIndex] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
+  const pageRef = useRef(null);
 
   const categories = [
     { key: 'all', label: 'All Questions' },
@@ -69,12 +69,24 @@ export default function FAQPage() {
     return matchesCat && matchesSearch;
   });
 
+  useGsapContext(
+    pageRef,
+    () => {
+      revealOnLoad('[data-faq-card]', {
+        y: 16,
+        stagger: 0.05,
+        duration: 0.45,
+      });
+    },
+    [activeCategory, searchQuery]
+  );
+
   return (
-    <div className="max-w-4xl mx-auto my-10 sm:my-14 px-4 space-y-10">
+    <div ref={pageRef} className="max-w-4xl mx-auto my-10 sm:my-14 px-4 space-y-10">
       {/* Header */}
       <div className="text-center space-y-3">
-        <span className="text-xs font-poppins font-bold uppercase tracking-wider text-secondary bg-secondary/15 px-3 py-1 rounded-full border border-secondary/30 flex items-center gap-1.5 w-fit mx-auto">
-          <Sparkles className="w-3.5 h-3.5" />
+        <span className="text-xs font-poppins font-bold uppercase tracking-wider text-secondary-dark bg-secondary/15 px-3 py-1 rounded-full border border-secondary/30 flex items-center gap-1.5 w-fit mx-auto">
+          <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
           Knowledge Base &amp; Safety
         </span>
         <h1 className="text-3xl sm:text-4xl font-poppins font-bold text-charcoal">
@@ -87,9 +99,10 @@ export default function FAQPage() {
 
       {/* Live Search Bar */}
       <div className="relative max-w-xl mx-auto">
-        <Search className="w-5 h-5 text-charcoal-muted absolute left-4 top-1/2 -translate-y-1/2" />
+        <Search className="w-5 h-5 text-charcoal-muted absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
         <input
           type="text"
+          aria-label="Search frequently asked questions"
           placeholder="Search questions by keyword (e.g. allergies, patch test, glycerine)..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
@@ -102,6 +115,7 @@ export default function FAQPage() {
         {categories.map((cat) => (
           <button
             key={cat.key}
+            type="button"
             onClick={() => setActiveCategory(cat.key)}
             className={`px-4 py-2 rounded-full text-xs font-poppins font-bold transition-all ${
               activeCategory === cat.key
@@ -116,11 +130,11 @@ export default function FAQPage() {
 
       {/* Mandatory Patch Test Banner */}
       <div className="bg-secondary-light/30 border-2 border-secondary/40 rounded-extra p-6 flex flex-col sm:flex-row items-start gap-4">
-        <AlertTriangle className="w-6 h-6 text-secondary shrink-0 mt-0.5" />
+        <AlertTriangle className="w-6 h-6 text-secondary-dark shrink-0 mt-0.5" aria-hidden="true" />
         <div className="space-y-1">
-          <h3 className="font-poppins font-bold text-charcoal text-sm sm:text-base">
+          <h2 className="font-poppins font-bold text-charcoal text-sm sm:text-base">
             Mandatory Patch Test Guidance
-          </h3>
+          </h2>
           <p className="text-xs text-charcoal-light font-inter leading-relaxed">
             All botanical skincare products carry a slight possibility of contact sensitivity in reactive skin profiles. We strongly recommend performing a 24-hour patch test on your inner arm prior to full facial application.
           </p>
@@ -131,7 +145,7 @@ export default function FAQPage() {
       <div className="space-y-3.5">
         {filteredFaqs.length === 0 ? (
           <div className="text-center py-12 bg-white rounded-extra border border-primary/15 p-6 space-y-2">
-            <HelpCircle className="w-8 h-8 text-charcoal-muted mx-auto" />
+            <HelpCircle className="w-8 h-8 text-charcoal-muted mx-auto" aria-hidden="true" />
             <p className="text-xs font-poppins font-semibold text-charcoal">
               No questions matched your search query.
             </p>
@@ -141,10 +155,13 @@ export default function FAQPage() {
             const isOpen = openIndex === index;
             return (
               <div
-                key={index}
+                key={faq.q}
+                data-faq-card
                 className="bg-white border border-primary/15 rounded-large overflow-hidden shadow-subtle hover:shadow-medium transition-all"
               >
                 <button
+                  type="button"
+                  aria-expanded={isOpen}
                   onClick={() => setOpenIndex(isOpen ? null : index)}
                   className="w-full p-5 sm:p-6 text-left font-poppins font-bold text-charcoal hover:text-primary transition flex justify-between items-center text-xs sm:text-sm"
                 >
@@ -154,25 +171,15 @@ export default function FAQPage() {
                       isOpen ? 'bg-primary text-cream rotate-180' : 'bg-cream text-charcoal'
                     }`}
                   >
-                    <ChevronDown className="w-4 h-4" />
+                    <ChevronDown className="w-4 h-4" aria-hidden="true" />
                   </div>
                 </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25, ease: 'easeInOut' }}
-                      className="overflow-hidden"
-                    >
-                      <div className="p-5 sm:p-6 pt-0 text-xs text-charcoal-light font-inter border-t border-cream-dark leading-relaxed bg-cream/20">
-                        {faq.a}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {isOpen && (
+                  <div className="p-5 sm:p-6 pt-0 text-xs text-charcoal-light font-inter border-t border-cream-dark leading-relaxed bg-cream/20">
+                    {faq.a}
+                  </div>
+                )}
               </div>
             );
           })
@@ -181,7 +188,7 @@ export default function FAQPage() {
 
       {/* Support Card CTA */}
       <div className="text-center bg-white rounded-extra p-8 border border-primary/15 shadow-subtle space-y-3">
-        <h3 className="text-lg font-poppins font-bold text-charcoal">Still Have Questions?</h3>
+        <h2 className="text-lg font-poppins font-bold text-charcoal">Still Have Questions?</h2>
         <p className="text-xs text-charcoal-light font-inter max-w-md mx-auto">
           Our skincare experts are ready to assist you in formulating the ideal organic blend for your skin.
         </p>
@@ -190,7 +197,7 @@ export default function FAQPage() {
           className="bg-primary text-cream px-7 py-3 rounded-large font-poppins font-bold hover:bg-primary-hover transition inline-flex items-center gap-1.5 text-xs shadow-medium"
         >
           <span>Contact Customer Support</span>
-          <ArrowRight className="w-3.5 h-3.5" />
+          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
         </Link>
       </div>
     </div>
