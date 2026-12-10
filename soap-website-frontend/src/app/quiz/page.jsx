@@ -3,6 +3,7 @@
 'use client';
 
 import { useState, useRef } from 'react';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
   Sparkles,
@@ -81,6 +82,7 @@ const QUESTIONS = [
 ];
 
 export default function QuizPage() {
+  const router = useRouter();
   const { addToCart } = useCart();
 
   const [currentStep, setCurrentStep] = useState(0);
@@ -205,8 +207,17 @@ export default function QuizPage() {
           aroma: answers.aroma,
         });
 
+        const params = new URLSearchParams({
+          skinType: answers.skinType,
+          concern: answers.concerns[0] || 'radiance',
+          texture: answers.texture,
+          aroma: answers.aroma,
+          allergens: (answers.allergens || ['none']).join(','),
+        });
+
         if (res?.data) {
-          setRecommendation(res.data);
+          router.push(`/quiz/results?${params.toString()}`);
+          return;
         }
       } catch (err) {
         console.error('Quiz evaluation error:', err);
