@@ -2,25 +2,87 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ShoppingBag, Check, Sparkles, ArrowRight } from 'lucide-react';
+import { ShoppingBag, Check, Sparkles } from 'lucide-react';
 import Rating from './Rating';
 import PriceTag from './PriceTag';
 import { useCart } from '@/context/CartContext';
+import { useGsapContext, prefersReducedMotion } from '@/lib/gsap';
 
 export default function ProductCard({ product }) {
   const { addToCart } = useCart();
   const [added, setAdded] = useState(false);
+  const cardRef = useRef(null);
+  const imageWrapRef = useRef(null);
+  const buttonRef = useRef(null);
+  const gsapRef = useRef(null);
+
+  useGsapContext(
+    cardRef,
+    ({ gsap }) => {
+      gsapRef.current = gsap;
+    },
+    []
+  );
 
   if (!product) return null;
+
+  const handleMouseEnter = () => {
+    if (prefersReducedMotion() || !gsapRef.current || !cardRef.current) return;
+    gsapRef.current.to(cardRef.current, {
+      y: -5,
+      duration: 0.3,
+      ease: 'power2.out',
+      overwrite: 'auto',
+    });
+    if (imageWrapRef.current) {
+      gsapRef.current.to(imageWrapRef.current, {
+        scale: 1.05,
+        duration: 0.45,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      });
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (prefersReducedMotion() || !gsapRef.current || !cardRef.current) return;
+    gsapRef.current.to(cardRef.current, {
+      y: 0,
+      duration: 0.3,
+      ease: 'power2.out',
+      overwrite: 'auto',
+    });
+    if (imageWrapRef.current) {
+      gsapRef.current.to(imageWrapRef.current, {
+        scale: 1,
+        duration: 0.4,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      });
+    }
+  };
 
   const handleAdd = (e) => {
     e.preventDefault();
     e.stopPropagation();
     addToCart(product, 1);
     setAdded(true);
+
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('atishay:cart-add'));
+    }
+
+    if (!prefersReducedMotion() && gsapRef.current && buttonRef.current) {
+      gsapRef.current.fromTo(
+        buttonRef.current,
+        { scale: 0.94 },
+        { scale: 1, duration: 0.3, ease: 'back.out(2)', clearProps: 'transform' }
+      );
+    }
+
     setTimeout(() => setAdded(false), 1800);
   };
 
@@ -34,12 +96,17 @@ export default function ProductCard({ product }) {
   const badgeClass = categoryColors[product.category?.toLowerCase()] || 'bg-cream text-charcoal border-cream-dark';
 
   return (
-    <div className="group bg-white rounded-extra border border-primary/15 shadow-subtle hover:shadow-large transition-all duration-300 flex flex-col justify-between overflow-hidden relative">
+    <article
+      ref={cardRef}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      className="group bg-white rounded-extra border border-primary/15 shadow-subtle hover:shadow-large transition-shadow duration-300 flex flex-col justify-between overflow-hidden relative"
+    >
       {/* Top Banner & Image Container */}
-      <Link href={`/products/${product.slug || product.id}`} className="block relative">
+      <Link href={`/products/${product.slug || product.id}`} className="block relative focus-visible:outline-none">
         <div className="relative w-full aspect-square bg-gradient-to-br from-cream-light via-cream to-cream-dark/50 overflow-hidden flex items-center justify-center p-6">
           {product.image ? (
-            <div className="relative w-full h-full transform group-hover:scale-105 transition-transform duration-500 ease-out">
+            <div ref={imageWrapRef} className="relative w-full h-full will-change-transform">
               <Image
                 src={product.image}
                 alt={product.name}
@@ -50,7 +117,7 @@ export default function ProductCard({ product }) {
             </div>
           ) : (
             <div className="w-24 h-24 rounded-2xl bg-primary/20 flex items-center justify-center text-primary">
-              <Sparkles className="w-10 h-10 animate-pulse" />
+              <Sparkles className="w-10 h-10 animate-pulse" aria-hidden="true" />
             </div>
           )}
 
@@ -91,10 +158,11 @@ export default function ProductCard({ product }) {
           <PriceTag price={product.price} compareAtPrice={product.compareAtPrice} size="sm" />
 
           <button
+            ref={buttonRef}
             type="button"
             onClick={handleAdd}
             aria-label={`Add ${product.name} to cart`}
-            className={`flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-large text-xs font-poppins font-bold transition-all shadow-subtle active:scale-95 ${
+            className={`flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-large text-xs font-poppins font-bold transition-colors shadow-subtle active:scale-95 ${
               added
                 ? 'bg-status-success text-white'
                 : 'bg-primary text-cream hover:bg-primary-hover hover:shadow-medium'
@@ -102,18 +170,18 @@ export default function ProductCard({ product }) {
           >
             {added ? (
               <>
-                <Check className="w-3.5 h-3.5" />
+                <Check className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Added</span>
               </>
             ) : (
               <>
-                <ShoppingBag className="w-3.5 h-3.5" />
+                <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Add</span>
               </>
             )}
           </button>
         </div>
       </div>
-    </div>
+    </article>
   );
 }
