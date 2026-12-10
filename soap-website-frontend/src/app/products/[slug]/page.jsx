@@ -363,7 +363,7 @@ export default function ProductDetailPage() {
                     </p>
                   )}
                   <p className="text-xs font-inter text-charcoal-light leading-relaxed">
-                    "{rev.comment}"
+                    &ldquo;{rev.comment}&rdquo;
                   </p>
                 </div>
               ))}
