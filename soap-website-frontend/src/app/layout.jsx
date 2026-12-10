@@ -5,6 +5,8 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { AuthProvider } from '@/context/AuthContext';
 import { CartProvider } from '@/context/CartContext';
+import SmoothScrollProvider from '@/components/motion/SmoothScrollProvider';
+import PageTransition from '@/components/motion/PageTransition';
 import '../styles/globals.css';
 
 const poppins = Poppins({
@@ -46,15 +48,17 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${poppins.variable} ${inter.variable} ${lora.variable} scroll-smooth`}>
+    <html lang="en" className={`${poppins.variable} ${inter.variable} ${lora.variable}`}>
       <body className="font-inter bg-cream text-charcoal min-h-screen flex flex-col justify-between antialiased selection:bg-primary/20 selection:text-primary">
         <AuthProvider>
           <CartProvider>
-            <Header />
-            <main className="flex-grow">
-              {children}
-            </main>
-            <Footer />
+            <SmoothScrollProvider>
+              <Header />
+              <main id="main-content" className="flex-grow">
+                <PageTransition>{children}</PageTransition>
+              </main>
+              <Footer />
+            </SmoothScrollProvider>
           </CartProvider>
         </AuthProvider>
       </body>

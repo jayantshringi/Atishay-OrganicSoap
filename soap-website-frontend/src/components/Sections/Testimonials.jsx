@@ -2,10 +2,13 @@
 
 'use client';
 
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
 import { Star, CheckCircle2, Quote, Sparkles } from 'lucide-react';
+import { useGsapContext, revealOnScroll } from '@/lib/gsap';
 
 export default function Testimonials() {
+  const sectionRef = useRef(null);
+
   const stats = [
     { value: '5,400+', label: 'Happy Customers' },
     { value: '4.8 / 5.0', label: 'Average Derm Rating' },
@@ -43,11 +46,37 @@ export default function Testimonials() {
     },
   ];
 
+  useGsapContext(
+    sectionRef,
+    () => {
+      revealOnScroll('[data-tm-stats]', {
+        trigger: sectionRef.current,
+        y: 20,
+        duration: 0.55,
+      });
+      revealOnScroll('[data-tm-header]', {
+        trigger: '[data-tm-header]',
+        y: 24,
+        duration: 0.6,
+      });
+      revealOnScroll('[data-tm-card]', {
+        trigger: '[data-tm-grid]',
+        y: 26,
+        stagger: 0.1,
+        duration: 0.6,
+      });
+    },
+    []
+  );
+
   return (
-    <section className="py-16 sm:py-24 bg-white border-t border-primary/10 relative overflow-hidden">
+    <section ref={sectionRef} className="py-16 sm:py-24 bg-white border-t border-primary/10 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Stats Summary Row */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 bg-cream/80 rounded-extra p-8 border border-primary/15 shadow-subtle">
+        <div
+          data-tm-stats
+          className="grid grid-cols-2 md:grid-cols-4 gap-6 bg-cream/80 rounded-extra p-8 border border-primary/15 shadow-subtle"
+        >
           {stats.map((st, idx) => (
             <div key={idx} className="text-center space-y-1">
               <span className="text-2xl sm:text-3xl lg:text-4xl font-poppins font-extrabold text-primary block">
@@ -61,15 +90,12 @@ export default function Testimonials() {
         </div>
 
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+        <div
+          data-tm-header
           className="text-center max-w-2xl mx-auto space-y-3"
         >
-          <span className="text-secondary font-poppins font-bold uppercase tracking-wider text-xs bg-secondary/15 px-3 py-1 rounded-full border border-secondary/30 flex items-center gap-1.5 w-fit mx-auto">
-            <Sparkles className="w-3.5 h-3.5" />
+          <span className="text-secondary-dark font-poppins font-bold uppercase tracking-wider text-xs bg-secondary/15 px-3 py-1 rounded-full border border-secondary/30 flex items-center gap-1.5 w-fit mx-auto">
+            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
             Verified Customer Stories
           </span>
           <h2 className="text-3xl sm:text-4xl font-poppins font-bold text-charcoal">
@@ -78,28 +104,24 @@ export default function Testimonials() {
           <p className="text-charcoal-light text-sm sm:text-base font-inter">
             Real feedback from customers who transformed their daily skincare routine with bespoke organic formulas.
           </p>
-        </motion.div>
+        </div>
 
         {/* Testimonial Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <div data-tm-grid className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           {reviews.map((rev, index) => (
-            <motion.div
+            <div
               key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.12 }}
-              whileHover={{ y: -6 }}
-              className="bg-cream/40 border border-primary/15 rounded-extra p-6 sm:p-7 shadow-subtle hover:shadow-large transition-all flex flex-col justify-between relative"
+              data-tm-card
+              className="bg-cream/40 border border-primary/15 rounded-extra p-6 sm:p-7 shadow-subtle hover:shadow-large hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative"
             >
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
-                  <div className="flex text-secondary gap-1">
+                  <div className="flex text-secondary gap-1" aria-label={`Rated ${rev.rating} out of 5 stars`}>
                     {[...Array(rev.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-secondary text-secondary" />
+                      <Star key={i} className="w-4 h-4 fill-secondary text-secondary" aria-hidden="true" />
                     ))}
                   </div>
-                  <Quote className="w-6 h-6 text-primary/20" />
+                  <Quote className="w-6 h-6 text-primary/20" aria-hidden="true" />
                 </div>
 
                 <p className="font-lora italic text-charcoal text-sm sm:text-base leading-relaxed">
@@ -107,7 +129,7 @@ export default function Testimonials() {
                 </p>
 
                 <div className="bg-white/80 p-2 rounded-large border border-primary/10 text-[11px] font-inter text-primary font-semibold flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-status-success shrink-0" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-status-success shrink-0" aria-hidden="true" />
                   <span>{rev.journey}</span>
                 </div>
               </div>
@@ -127,7 +149,7 @@ export default function Testimonials() {
                   {rev.skinType}
                 </span>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

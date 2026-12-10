@@ -2,63 +2,31 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { motion, AnimatePresence } from 'framer-motion';
 import { useQuestionnaireStore } from '@/store/questionnaireStore';
 import { questionnaireAPI } from '@/services/api';
 import Toast from '@/components/Toast';
+import { useGsapContext, revealOnLoad } from '@/lib/gsap';
 import {
   Sparkles,
   Star,
   Leaf,
   ShieldCheck,
-  Award,
   CheckCircle2,
-  Droplets,
-  Heart,
   Eye,
   ShoppingBag,
   ArrowRight,
-  Filter,
   Search,
   Check,
-  Flame,
-  Flower2,
-  HeartHandshake,
-  AlertTriangle,
-  Info,
   X,
   Truck,
   RotateCcw,
 } from 'lucide-react';
 
-export default function ShopPage() {
-  const router = useRouter();
-  const store = useQuestionnaireStore();
-
-  const [activeCategory, setActiveCategory] = useState('all');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [sortBy, setSortBy] = useState('featured');
-  const [selectedProduct, setSelectedProduct] = useState(null);
-  const [quickOrderProduct, setQuickOrderProduct] = useState(null);
-  const [toastMessage, setToastMessage] = useState('');
-  const [toastType, setToastType] = useState('success');
-  const [orderQuantity, setOrderQuantity] = useState(1);
-  const [isPlacingOrder, setIsPlacingOrder] = useState(false);
-
-  // Quick Order Form State
-  const [quickForm, setQuickForm] = useState({
-    name: '',
-    phone: '',
-    address: '',
-    city: '',
-    postalCode: '',
-  });
-
-  const products = [
+const SHOP_PRODUCTS = [
     {
       id: 'aloe-vera',
       name: 'Aloe Vera (Ghritkumari)',
@@ -187,7 +155,31 @@ export default function ShopPage() {
       idealFor: ['Dull or fatigued skin lacking natural luster', 'Uneven tan lines and stubborn hyperpigmentation', 'Enhancing festive glow and healthy radiance'],
       howToUse: 'Lather into a creamy golden foam. Massage gently into face and neck for 1 full minute to allow saffron bio-actives to absorb. Rinse thoroughly.',
     },
-  ];
+];
+
+export default function ShopPage() {
+  const router = useRouter();
+  const store = useQuestionnaireStore();
+  const pageRef = useRef(null);
+
+  const [activeCategory, setActiveCategory] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sortBy, setSortBy] = useState('featured');
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [quickOrderProduct, setQuickOrderProduct] = useState(null);
+  const [toastMessage, setToastMessage] = useState('');
+  const [toastType, setToastType] = useState('success');
+  const [orderQuantity, setOrderQuantity] = useState(1);
+  const [isPlacingOrder, setIsPlacingOrder] = useState(false);
+
+  // Quick Order Form State
+  const [quickForm, setQuickForm] = useState({
+    name: '',
+    phone: '',
+    address: '',
+    city: '',
+    postalCode: '',
+  });
 
   const categories = [
     { key: 'all', label: 'All Soaps' },
@@ -198,7 +190,7 @@ export default function ShopPage() {
   ];
 
   const filteredProducts = useMemo(() => {
-    return products
+    return SHOP_PRODUCTS
       .filter((item) => {
         const matchesCategory = activeCategory === 'all' || item.category === activeCategory;
         const matchesSearch =
@@ -213,7 +205,19 @@ export default function ShopPage() {
         if (sortBy === 'rating') return b.rating - a.rating;
         return 0; // featured
       });
-  }, [products, activeCategory, searchQuery, sortBy]);
+  }, [activeCategory, searchQuery, sortBy]);
+
+  useGsapContext(
+    pageRef,
+    () => {
+      revealOnLoad('[data-shop-card]', {
+        y: 20,
+        stagger: 0.08,
+        duration: 0.45,
+      });
+    },
+    [activeCategory, searchQuery, sortBy]
+  );
 
   const handleCustomizeFromShop = (product) => {
     store.updateAnswer('skinType', product.skinType);
@@ -282,26 +286,19 @@ export default function ShopPage() {
   };
 
   return (
-    <div className="min-h-screen bg-cream py-10">
+    <div ref={pageRef} className="min-h-screen bg-cream py-10">
       {/* Toast Notification */}
-      <AnimatePresence>
-        {toastMessage && (
-          <Toast
-            message={toastMessage}
-            type={toastType}
-            onClose={() => setToastMessage('')}
-          />
-        )}
-      </AnimatePresence>
+      {toastMessage && (
+        <Toast
+          message={toastMessage}
+          type={toastType}
+          onClose={() => setToastMessage('')}
+        />
+      )}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Page Hero Banner */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="relative bg-gradient-to-r from-primary/15 via-secondary/15 to-primary/10 rounded-extra border border-primary/20 p-8 sm:p-12 overflow-hidden shadow-subtle text-center sm:text-left flex flex-col md:flex-row justify-between items-center gap-8"
-        >
+        <div className="relative bg-gradient-to-r from-primary/15 via-secondary/15 to-primary/10 rounded-extra border border-primary/20 p-8 sm:p-12 overflow-hidden shadow-subtle text-center sm:text-left flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="space-y-4 max-w-2xl">
             <div className="inline-flex items-center gap-2 bg-white/80 border border-primary/20 px-3.5 py-1.5 rounded-full text-xs font-poppins font-bold text-primary shadow-subtle">
               <Sparkles className="w-3.5 h-3.5 text-secondary animate-pulse" />
@@ -334,7 +331,7 @@ export default function ShopPage() {
               <span>Take Free Skin Quiz</span>
             </Link>
           </div>
-        </motion.div>
+        </div>
 
         {/* Filters, Search & Sort Bar */}
         <div className="bg-white/80 backdrop-blur-sm border border-primary/15 rounded-extra p-4 sm:p-5 shadow-subtle space-y-4">
@@ -385,14 +382,10 @@ export default function ShopPage() {
         {/* Product Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
           {filteredProducts.map((product, index) => (
-            <motion.div
+            <div
               key={product.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              whileHover={{ y: -6 }}
-              className="bg-white rounded-extra border border-primary/15 shadow-subtle hover:shadow-large transition-all flex flex-col justify-between overflow-hidden group"
+              data-shop-card
+              className="bg-white rounded-extra border border-primary/15 shadow-subtle hover:shadow-large hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden group"
             >
               {/* Product Visual Card Header */}
               <div className="relative w-full aspect-square bg-cream overflow-hidden border-b border-primary/10">
@@ -506,7 +499,7 @@ export default function ShopPage() {
                   </button>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 
@@ -613,26 +606,17 @@ export default function ShopPage() {
       </div>
 
       {/* QUICK VIEW PRODUCT MODAL */}
-      <AnimatePresence>
-        {selectedProduct && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            {/* Backdrop */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setSelectedProduct(null)}
-              className="fixed inset-0 bg-charcoal/60 backdrop-blur-sm"
-            />
+      {selectedProduct && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          {/* Backdrop */}
+          <div
+            onClick={() => setSelectedProduct(null)}
+            className="fixed inset-0 bg-charcoal/60 backdrop-blur-sm"
+            aria-hidden="true"
+          />
 
-            {/* Modal Card */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              transition={{ duration: 0.25 }}
-              className="relative w-full max-w-3xl bg-white rounded-extra shadow-2xl border border-primary/20 overflow-hidden z-10 max-h-[90vh] flex flex-col md:flex-row"
-            >
+          {/* Modal Card */}
+          <div className="relative w-full max-w-3xl bg-white rounded-extra shadow-2xl border border-primary/20 overflow-hidden z-10 max-h-[90vh] flex flex-col md:flex-row">
               {/* Close Button */}
               <button
                 onClick={() => setSelectedProduct(null)}
@@ -740,29 +724,20 @@ export default function ShopPage() {
                   </button>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
-        )}
-      </AnimatePresence>
+      )}
 
       {/* QUICK ORDER MODAL */}
-      <AnimatePresence>
-        {quickOrderProduct && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setQuickOrderProduct(null)}
-              className="fixed inset-0 bg-charcoal/60 backdrop-blur-sm"
-            />
+      {quickOrderProduct && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div
+            onClick={() => setQuickOrderProduct(null)}
+            className="fixed inset-0 bg-charcoal/60 backdrop-blur-sm"
+            aria-hidden="true"
+          />
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-lg bg-white rounded-extra shadow-2xl border border-primary/20 overflow-hidden z-10 p-6 sm:p-8 space-y-6"
-            >
+          <div className="relative w-full max-w-lg bg-white rounded-extra shadow-2xl border border-primary/20 overflow-hidden z-10 p-6 sm:p-8 space-y-6">
               <button
                 onClick={() => setQuickOrderProduct(null)}
                 className="absolute top-4 right-4 w-8 h-8 rounded-full bg-cream-dark/80 hover:bg-cream-dark flex items-center justify-center text-charcoal transition"
@@ -922,10 +897,9 @@ export default function ShopPage() {
                   </button>
                 </div>
               </form>
-            </motion.div>
+            </div>
           </div>
         )}
-      </AnimatePresence>
     </div>
   );
 }
