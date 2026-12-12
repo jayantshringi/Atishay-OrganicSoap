@@ -9,8 +9,8 @@ module.exports = {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#5D7B6F', // Sage Green
-          hover: '#4E6A5F',
+          DEFAULT: '#4A665A', // Sage Green (WCAG AA compliant on cream)
+          hover: '#3F584D',
           dark: '#3D5047',
           darker: '#2E3D36',
           light: '#E8EAE1',

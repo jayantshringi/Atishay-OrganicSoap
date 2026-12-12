@@ -71,6 +71,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${poppins.variable} ${inter.variable} ${lora.variable}`}>
       <body className="font-inter bg-cream text-charcoal min-h-screen flex flex-col justify-between antialiased selection:bg-primary/20 selection:text-primary">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-primary focus:text-cream focus:px-4 focus:py-2 focus:rounded-large focus:font-poppins focus:font-bold focus:text-xs focus:shadow-medium"
+        >
+          Skip to main content
+        </a>
         <AuthProvider>
           <CartProvider>
             <SmoothScrollProvider>
