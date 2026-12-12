@@ -74,6 +74,7 @@ export default function Footer() {
                   src="/images/logo.png"
                   alt="Atishay Organic Soaps"
                   fill
+                  sizes="48px"
                   className="object-cover"
                 />
               </div>

@@ -42,7 +42,7 @@ const SHOP_PRODUCTS = [
       reviewsCount: 328,
       badge: 'Best Seller',
       badgeColor: 'bg-primary text-cream',
-      image: '/images/products/aloe-vera.jpg',
+      image: '/images/products/aloe-vera.webp',
       botanicalName: 'Aloe barbadensis Miller',
       ayurvedicProperty: 'Sheetala (Intense Cooling) & Ropana (Healing)',
       latherType: 'Silk Velvet Hydrating Glide',
@@ -74,7 +74,7 @@ const SHOP_PRODUCTS = [
       reviewsCount: 412,
       badge: 'Most Prescribed',
       badgeColor: 'bg-secondary text-charcoal',
-      image: '/images/products/turmeric-haldi.jpg',
+      image: '/images/products/turmeric-haldi.webp',
       botanicalName: 'Curcuma aromatica',
       ayurvedicProperty: 'Varnya (Complexion Enhancing) & Kushtaghna (Acne Clearing)',
       latherType: 'Rich Micro-Exfoliating Clarifying Foam',
@@ -106,7 +106,7 @@ const SHOP_PRODUCTS = [
       reviewsCount: 264,
       badge: 'Ayurvedic Gold',
       badgeColor: 'bg-accent-dark text-cream',
-      image: '/images/products/sandalwood-chandan.png',
+      image: '/images/products/sandalwood-chandan.webp',
       botanicalName: 'Santalum album',
       ayurvedicProperty: 'Pitta Shamaka (Heat Pacifying) & Prasadana (Purifying)',
       latherType: 'Gentle Hypoallergenic Velvet Lather',
@@ -138,7 +138,7 @@ const SHOP_PRODUCTS = [
       reviewsCount: 389,
       badge: 'Luxury Signature',
       badgeColor: 'bg-botanical-kesar text-charcoal',
-      image: '/images/products/saffron-kesar.jpg',
+      image: '/images/products/saffron-kesar.webp',
       botanicalName: 'Crocus sativus',
       ayurvedicProperty: 'Kanti Vardhaka (Complexion Radiance) & Rasayana',
       latherType: 'Creamy Golden Luminous Foam',
@@ -761,6 +761,7 @@ export default function ShopPage() {
                     src={quickOrderProduct.image}
                     alt={quickOrderProduct.name}
                     fill
+                    sizes="56px"
                     className="object-cover"
                   />
                 </div>

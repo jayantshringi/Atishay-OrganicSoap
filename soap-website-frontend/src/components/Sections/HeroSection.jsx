@@ -32,25 +32,24 @@ export default function HeroSection() {
 
       tl.fromTo(
         '[data-hero-item]',
-        { opacity: 0, y: 24 },
+        { opacity: 0, y: 18 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.65,
-          stagger: 0.09,
+          duration: 0.55,
+          stagger: 0.08,
           clearProps: 'transform,opacity',
         }
       ).fromTo(
         '[data-hero-image]',
-        { opacity: 0, y: 20, scale: 0.96 },
+        { y: 12, scale: 0.97 },
         {
-          opacity: 1,
           y: 0,
           scale: 1,
-          duration: 0.8,
-          clearProps: 'transform,opacity',
+          duration: 0.7,
+          clearProps: 'transform',
         },
-        '-=0.45'
+        '-=0.4'
       );
     },
     []
@@ -159,7 +158,7 @@ export default function HeroSection() {
               {/* Banner Container */}
               <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border-2 border-white/90 bg-white/95">
                 <Image
-                  src="/images/hero-soap-banner.jpg"
+                  src="/images/hero-soap-banner.webp"
                   alt="Atishay Organic Soaps - Haldi & Neem Clarifying Bar"
                   width={1024}
                   height={682}

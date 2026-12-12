@@ -425,7 +425,7 @@ export default function CheckoutPage() {
                 <div className="flex items-center gap-2.5">
                   <div className="w-10 h-10 rounded-lg bg-cream flex items-center justify-center shrink-0 relative overflow-hidden">
                     {item.image ? (
-                      <Image src={item.image} alt={item.name} fill className="object-contain" />
+                      <Image src={item.image} alt={item.name} fill sizes="40px" className="object-contain" />
                     ) : (
                       <ShoppingBag className="w-4 h-4 text-primary" />
                     )}
