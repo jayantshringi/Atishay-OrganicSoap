@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import { DEMO_PRODUCTS } from '@/services/api';
 import ProductDetailClient from './ProductDetailClient';
 
@@ -45,6 +46,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 }
 
 export default function ProductDetailPage({ params }: ProductPageProps) {
+  const nonce = headers().get('x-nonce') ?? undefined;
   const product = findDemoProduct(params.slug);
 
   const jsonLd = product
@@ -86,6 +88,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
     <>
       {jsonLd && (
         <script
+          nonce={nonce}
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />

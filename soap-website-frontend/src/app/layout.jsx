@@ -1,5 +1,6 @@
 // src/app/layout.jsx
 
+import { headers } from 'next/headers';
 import { Poppins, Inter, Lora } from 'next/font/google';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -68,8 +69,10 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  const nonce = headers().get('x-nonce') || undefined;
+
   return (
-    <html lang="en" className={`${poppins.variable} ${inter.variable} ${lora.variable}`}>
+    <html lang="en" className={`${poppins.variable} ${inter.variable} ${lora.variable}`} data-csp-nonce={nonce ? 'enabled' : undefined}>
       <body className="font-inter bg-cream text-charcoal min-h-screen flex flex-col justify-between antialiased selection:bg-primary/20 selection:text-primary">
         <a
           href="#main-content"
