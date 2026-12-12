@@ -31,14 +31,35 @@ const lora = Lora({
   display: 'swap',
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://atishayorganic.in';
+
 export const metadata = {
-  title: 'Atishay | Personalized Ayurvedic & Organic Soap Storefront',
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: 'Atishay | Personalized Ayurvedic & Organic Soap Storefront',
+    template: '%s | Atishay Organic Skincare',
+  },
   description: 'Handcrafted organic melt-and-pour glycerine soaps tailored to individual skin types, sensitivities, and botanical preferences. Cash on Delivery across India.',
   keywords: 'ayurvedic soap, organic skincare, personalized soap, handmade soap India, haldi soap, aloe vera, chandan, kesar',
   openGraph: {
     title: 'Atishay | Bespoke Organic Skincare Crafted Just For You',
     description: 'Answer 5 questions. Receive clinically tailored organic glycerine soap bars with pure Haldi, Aloe, Chandan, and Kesar.',
     type: 'website',
+    siteName: 'Atishay Organic Skincare',
+    images: [
+      {
+        url: '/images/hero-soap-banner.webp',
+        width: 1024,
+        height: 682,
+        alt: 'Atishay Organic Soaps',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Atishay | Personalized Ayurvedic & Organic Soap',
+    description: 'Handcrafted organic glycerine soaps tailored to your skin profile.',
+    images: ['/images/hero-soap-banner.webp'],
   },
   icons: {
     icon: '/images/logo.png',
