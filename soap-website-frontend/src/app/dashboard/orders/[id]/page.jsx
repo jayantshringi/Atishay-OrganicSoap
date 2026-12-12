@@ -2,7 +2,7 @@
 
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { ordersAPI } from '@/services/api';
 import Link from 'next/link';
@@ -28,6 +28,17 @@ export default function OrderDetailPage() {
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  const fetchOrder = useCallback(async () => {
+    try {
+      const response = await ordersAPI.getById(orderId);
+      setOrder(response.data);
+    } catch (err) {
+      console.error('Failed to fetch order details:', err);
+    } finally {
+      setLoading(false);
+    }
+  }, [orderId]);
+
   useEffect(() => {
     const token = localStorage.getItem('token');
     if (!token) {
@@ -38,18 +49,7 @@ export default function OrderDetailPage() {
     if (orderId) {
       fetchOrder();
     }
-  }, [orderId, router]);
-
-  const fetchOrder = async () => {
-    try {
-      const response = await ordersAPI.getById(orderId);
-      setOrder(response.data);
-    } catch (err) {
-      console.error('Failed to fetch order details:', err);
-    } finally {
-      setLoading(false);
-    }
-  };
+  }, [orderId, router, fetchOrder]);
 
   if (loading) {
     return (
