@@ -138,7 +138,7 @@ export default function HeroSection() {
               data-hero-item
               className="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs sm:text-sm text-charcoal-light font-inter"
             >
-              <div className="flex items-center gap-1 text-secondary" aria-label="Rated 4.9 out of 5 stars">
+              <div role="img" className="flex items-center gap-1 text-secondary" aria-label="Rated 4.9 out of 5 stars">
                 {[1, 2, 3, 4, 5].map((i) => (
                   <Star key={i} className="w-4 h-4 fill-secondary text-secondary" aria-hidden="true" />
                 ))}
