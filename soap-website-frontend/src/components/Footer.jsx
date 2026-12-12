@@ -129,9 +129,9 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-poppins font-bold text-secondary mb-4 uppercase tracking-wider text-xs">
+            <h2 className="font-poppins font-bold text-secondary mb-4 uppercase tracking-wider text-xs">
               Explore
-            </h4>
+            </h2>
             <ul className="space-y-2.5 text-sm text-cream/80 font-normal font-inter">
               <li>
                 <Link href="/" className="hover:text-secondary transition-colors">
@@ -164,9 +164,9 @@ export default function Footer() {
 
           {/* Support & Legal */}
           <div>
-            <h4 className="font-poppins font-bold text-secondary mb-4 uppercase tracking-wider text-xs">
+            <h2 className="font-poppins font-bold text-secondary mb-4 uppercase tracking-wider text-xs">
               Help &amp; Policies
-            </h4>
+            </h2>
             <ul className="space-y-2.5 text-sm text-cream/80 font-normal font-inter">
               <li>
                 <Link href="/faq" className="hover:text-secondary transition-colors">
@@ -193,9 +193,9 @@ export default function Footer() {
 
           {/* Connect / Social */}
           <div>
-            <h4 className="font-poppins font-bold text-secondary mb-4 uppercase tracking-wider text-xs">
+            <h2 className="font-poppins font-bold text-secondary mb-4 uppercase tracking-wider text-xs">
               Direct Inquiries
-            </h4>
+            </h2>
             <p className="text-sm text-cream/70 mb-3 font-inter">
               Skincare consultation hotline:
               <a
