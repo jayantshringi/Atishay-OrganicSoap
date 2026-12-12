@@ -4,7 +4,7 @@
 
 :root {
   /* Colors */
-  --color-primary: #5D7B6F;      /* Sage Green */
+  --color-primary: #4A665A;      /* Sage Green */
   --color-secondary: #D4A574;    /* Gold */
   --color-accent: #8B7355;       /* Earth Brown */
   --color-background: #F9F7F2;   /* Cream */
@@ -40,6 +40,11 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
+}
+
+:focus-visible {
+  outline: 2px solid #4A665A;
+  outline-offset: 2px;
 }
 
 .font-lora {

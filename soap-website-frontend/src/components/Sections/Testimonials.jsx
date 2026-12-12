@@ -116,7 +116,7 @@ export default function Testimonials() {
             >
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
-                  <div className="flex text-secondary gap-1" aria-label={`Rated ${rev.rating} out of 5 stars`}>
+                  <div role="img" className="flex text-secondary gap-1" aria-label={`Rated ${rev.rating} out of 5 stars`}>
                     {[...Array(rev.rating)].map((_, i) => (
                       <Star key={i} className="w-4 h-4 fill-secondary text-secondary" aria-hidden="true" />
                     ))}

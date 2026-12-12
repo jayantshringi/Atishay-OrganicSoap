@@ -82,7 +82,7 @@ export default function Footer() {
                 <span className="text-2xl font-poppins font-bold text-cream tracking-tight leading-none group-hover:text-secondary transition-colors">
                   ATISHAY
                 </span>
-                <span className="text-[9.5px] font-inter uppercase tracking-widest text-secondary font-semibold mt-1">
+                <span className="text-[9.5px] font-inter uppercase tracking-widest text-secondary-light font-semibold mt-1">
                   Organic Soaps • Est. 2026
                 </span>
               </div>
@@ -95,8 +95,8 @@ export default function Footer() {
 
             {/* Newsletter Subscription */}
             <div className="pt-2 space-y-2">
-              <span className="text-xs font-poppins font-bold uppercase tracking-wider text-secondary flex items-center gap-1.5">
-                <Mail className="w-3.5 h-3.5" />
+              <span className="text-xs font-poppins font-bold uppercase tracking-wider text-secondary-light flex items-center gap-1.5">
+                <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                 Join Our Skincare Club
               </span>
 
@@ -129,7 +129,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h2 className="font-poppins font-bold text-secondary mb-4 uppercase tracking-wider text-xs">
+            <h2 className="font-poppins font-bold text-secondary-light mb-4 uppercase tracking-wider text-xs">
               Explore
             </h2>
             <ul className="space-y-2.5 text-sm text-cream/80 font-normal font-inter">
@@ -164,7 +164,7 @@ export default function Footer() {
 
           {/* Support & Legal */}
           <div>
-            <h2 className="font-poppins font-bold text-secondary mb-4 uppercase tracking-wider text-xs">
+            <h2 className="font-poppins font-bold text-secondary-light mb-4 uppercase tracking-wider text-xs">
               Help &amp; Policies
             </h2>
             <ul className="space-y-2.5 text-sm text-cream/80 font-normal font-inter">
@@ -193,7 +193,7 @@ export default function Footer() {
 
           {/* Connect / Social */}
           <div>
-            <h2 className="font-poppins font-bold text-secondary mb-4 uppercase tracking-wider text-xs">
+            <h2 className="font-poppins font-bold text-secondary-light mb-4 uppercase tracking-wider text-xs">
               Direct Inquiries
             </h2>
             <p className="text-sm text-cream/70 mb-3 font-inter">

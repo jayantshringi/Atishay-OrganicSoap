@@ -2,7 +2,10 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 export const metadata: Metadata = {
-  title: 'Shop Organic Soaps',
+  title: {
+    default: 'Shop Organic Soaps',
+    template: '%s | Atishay Organic Skincare',
+  },
   description:
     'Browse handcrafted cold-process Ayurvedic soaps tailored for dry, acne-prone, sensitive, and dull skin.',
   openGraph: {

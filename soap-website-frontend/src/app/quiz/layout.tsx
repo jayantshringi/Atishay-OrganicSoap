@@ -2,7 +2,10 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 export const metadata: Metadata = {
-  title: 'Personalized Skin Quiz',
+  title: {
+    default: 'Personalized Skin Quiz',
+    template: '%s | Atishay Organic Skincare',
+  },
   description:
     'Answer a quick 6-step skin profile quiz to discover the right cold-process Ayurvedic soap bar for your skin type and concerns.',
   openGraph: {
