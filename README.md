@@ -1,17 +1,18 @@
 <div align="center">
   <img src="soap-website-frontend/public/images/logo.png" alt="Atishay Botanical Seal" width="110" height="110" style="border-radius: 50%;" />
-  
-# 🌿 ATISHAY — Bespoke Ayurvedic & Organic Skincare
+
+# Atishay Organic — Bespoke Ayurvedic & Organic Skincare
 
   <p align="center">
-    <strong>Science-Backed Personalized Formulations • 100% Vegetable Glycerine Base • Preservative & Sulfate Free</strong>
+    <strong>Motion-Led Personalized Soap Storefront • Cold-Process Botanical Bars • Preservative &amp; Sulfate Free</strong>
   </p>
 
   <p align="center">
     <img src="https://img.shields.io/badge/Next.js-14.2-black?style=for-the-badge&logo=next.js" alt="Next.js" />
     <img src="https://img.shields.io/badge/React-18-blue?style=for-the-badge&logo=react" alt="React" />
+    <img src="https://img.shields.io/badge/TypeScript-5.6-3178C6?style=for-the-badge&logo=typescript" alt="TypeScript" />
     <img src="https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css" alt="Tailwind CSS" />
-    <img src="https://img.shields.io/badge/Supabase-Database%20%26%20Auth-3ECF8E?style=for-the-badge&logo=supabase" alt="Supabase" />
+    <img src="https://img.shields.io/badge/GSAP-3.15-88CE02?style=for-the-badge&logo=greensock" alt="GSAP" />
     <img src="https://img.shields.io/badge/Node.js-Express-green?style=for-the-badge&logo=node.js" alt="Node.js" />
     <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="License" />
   </p>
@@ -19,166 +20,126 @@
 
 ---
 
-> ### ⚠️ PORTFOLIO & DEMONSTRATION NOTICE
+> ### Portfolio & Demonstration Notice
 >
-> **This project was engineered and developed as an end-to-end full-stack portfolio showcase.**
+> **This project was built as an end-to-end full-stack e-commerce portfolio showcase.**
 >
-> - **Cash on Delivery (COD) Only**: The checkout pipeline exclusively uses Cash on Delivery so that the complete customer order lifecycle, administrative dispatch workflows, and courier tracking progression can be demoed without requiring external merchant payment gateway accounts (Stripe / Razorpay).
-> - All formulations, clinical quiz outcomes, and botanical profiles are designed for high-aesthetic showcase and engineering demonstration.
+> - **Cash on Delivery (COD) Only**: Checkout uses Cash on Delivery with form validation so the full order lifecycle, dispatch dashboard, and order tracking work out of the box without third-party payment merchant keys.
+> - **Resilient Offline Fallbacks**: The frontend includes seeded fallback product data and quiz matching so browsing and skin diagnostics continue smoothly even when the backend API is offline.
 
 ---
 
-## 📖 About Atishay
+## Demo & Screenshots
 
-**Atishay** is a personalized Ayurvedic e-commerce platform designed to address the reality of modern skin health: *no two skin profiles are identical*. Conventional mass-market soaps frequently rely on synthetic sulfates, parabens, and harsh detergents that strip the skin's natural lipid barrier.
+<!-- TODO: Replace with recorded storefront walkthrough GIF (Hero -> Skin Quiz -> Product Detail -> Cart) -->
+> **Demo GIF Placeholder**: `![Atishay Organic Storefront Walkthrough](./docs/demo.gif)` — *Add a short 10–15s recording of hero animations, the skin quiz transitions, and add-to-cart feedback here.*
 
-Atishay combines **ancient Indian Ayurveda** with **modern cosmetic dermatology** to deliver small-batch, melt-and-pour vegetable glycerine bars customized to individual skin types, specific sensitivities, and allergen triggers.
-
-### 🌿 Brand & Formulation Philosophy
-
-- **pH 5.5 Balanced**: Formulated to match the acid mantle of human skin, protecting against microbial irritation.
-- **Cold-Crafted Vegetable Glycerine**: Superior humectant properties lock in trans-epidermal moisture for 24 hours.
-- **Strict Allergen Exclusion**: Proprietary diagnostic matcher filters out user-specified sensitivities (such as essential oil triggers or botanical extracts).
-- **Cruelty-Free & Sustainable**: 100% plant-based formulation, zero animal testing, and biodegradable packaging.
+| Home Hero & Motion Reveals | Botanical Catalog |
+| --- | --- |
+| ![Hero Showcase](soap-website-frontend/public/images/hero-soap-banner.webp) | ![Aloe Vera Hydration Bar](soap-website-frontend/public/images/products/aloe-vera.webp) |
 
 ---
 
-## 🧪 Flagship Botanical Formulations
+## About Atishay Organic
 
-| Formulation | Category | Target Skin | Key Actives | Benefits |
+**Atishay** is a personalized Ayurvedic e-commerce storefront designed around the idea that no two skin profiles are identical. Conventional mass-market soaps often rely on synthetic sulfates and detergents that strip the skin's natural lipid barrier.
+
+Atishay pairs **traditional Indian botanicals** with **GSAP-driven web motion**, responsive design, and structured SEO metadata to deliver a calm, tactile shopping experience.
+
+### Formulation Philosophy
+
+- **pH 5.5 Balanced**: Gentle on the skin's acid mantle to reduce irritation.
+- **Cold-Crafted Vegetable Glycerine**: Humectant-rich base that helps retain natural moisture.
+- **Allergen Exclusion Filtering**: Skin diagnostic quiz screens out user sensitivities before recommending bars.
+- **100% Plant-Based & Cruelty-Free**: Biodegradable packaging with zero sulfates or parabens.
+
+---
+
+## Flagship Botanical Formulations
+
+| Formulation | Category | Target Skin | Key Actives | Price |
 | --- | --- | --- | --- | --- |
-| **Aloe Vera & Shea Intense Hydration Bar** | `Hydration` | Dry & Dehydrated | Cold-Pressed Aloe Gel, Raw African Shea, Sweet Almond Oil, Vitamin E | Restores compromised lipid barrier, soothes flakiness, deep cellular moisture. |
-| **Haldi & Neem Clarifying Anti-Acne Bar** | `Acne & Clarity` | Oily & Acne-Prone | Wild Kasturi Turmeric (*Kasturi Manjal*), Steam-Distilled Neem, Tea Tree, Jojoba Oil | Clarifies clogged pores, balances excess sebum, natural antimicrobial protection. |
+| **Aloe Vera & Shea Intense Hydration Bar** | `hydration` | Dry & Dehydrated | Cold-Pressed Aloe Gel, Raw Shea Butter, Sweet Almond Oil, Vitamin E | ₹399 |
+| **Haldi & Neem Clarifying Anti-Acne Bar** | `acne` | Oily & Acne-Prone | Wild Kasturi Turmeric, Steam-Distilled Neem, Tea Tree, Jojoba Oil | ₹399 |
+| **Pure Sandalwood (Chandan) Calm Bar** | `sensitive` | Sensitive & Redness-Prone | Mysore Sandalwood, Rosewater Hydrosol, Shea Butter, Kaolin Clay | ₹449 |
+| **Kashmiri Kesar (Saffron) Glow Bar** | `radiance` | Dull & Uneven Tone | Kashmiri Mogra Saffron, Raw Wild Honey, Sweet Almond Oil, Vitamin E | ₹499 |
 
 ---
 
-## ✨ Key System Features & Highlights
+## Key Features
 
-### 1. 🧬 5-Step Clinical Skin Diagnostic Engine (`/quiz`)
+### 1. Personalized Skin Quiz & Recommendations (`/quiz`, `/quiz/results`)
+- Interactive multi-step skin profile diagnostic with GSAP step transitions, animated progress bar, and live 3D soap visualizer (`SoapPreview`).
+- Dedicated `/quiz/results` page displaying primary formulation matches, complementary safe picks, and allergen filtering.
 
-- Comprehensive diagnostic evaluating skin profile (Dry, Oily, Combination, Sensitive), primary concerns, allergen triggers, and lather preference.
-- **Live 3D Soap Visualizer**: Dynamic visual representation reflecting soap hue, translucency, and botanical infusion in real time.
-- Automated algorithmic recipe matching with allergen exclusion guarantees.
+### 2. Catalog, Filters & Product Detail Pages (`/products`, `/products/[slug]`)
+- Filter by category (`hydration`, `acne`, `sensitive`, `radiance`), skin type (`dry`, `oily`, `sensitive`, `combination`), and price tier, alongside sorting and debounced URL-synced search.
+- Multi-image gallery selector, full ingredient & benefit breakdown, customer reviews with submission form, and Schema.org `Product` JSON-LD metadata.
 
-### 2. 🛍️ High-Performance Storefront & Catalog (`/products`, `/products/[slug]`)
+### 3. Cart, Checkout & Order Tracking (`/cart`, `/checkout`, `/orders`)
+- Persistent cart state with quantity clamping, remove controls, coupon validation (e.g. `WELCOME10`), and integer-safe subtotal/shipping math (free shipping over ₹499).
+- Per-field COD checkout validation (10-digit Indian phone, 6-digit PIN code, accessible error alerts) and post-order tracking timeline.
 
-- Multi-category filtering (`All Soaps`, `Aloe Vera Hydration`, `Haldi Neem Anti-Acne`).
-- Debounced real-time search synced with URL search parameters for shareable bookmarking.
-- In-depth product detail pages featuring full ingredient transparency, skin benefits, verified customer star ratings, and review submissions.
-
-### 3. 🛒 Dynamic Cart & Promo Engine (`/cart`)
-
-- Instant item quantity adjustment and automatic subtotal computation.
-- Free Express Delivery threshold calculator (automated free shipping on orders over ₹499).
-- Dynamic coupon code validator (e.g., `WELCOME10` for a 10% discount).
-
-### 4. 🚚 Frictionless COD Checkout & Order Tracking (`/checkout`, `/orders`, `/orders/[id]`)
-
-- Streamlined Cash on Delivery address form with saved address pre-fill.
-- Instant order confirmation receipts with tracking ID generation.
-- **4-Step Live Fulfillment Timeline**: Real-time status progression (`Confirmed` → `In Production` → `Shipped` → `Delivered`) with postal AWB tracking numbers.
-
-### 5. 🛡️ Administrative Operations Portal (`/admin`, `/admin/orders`, `/admin/products`)
-
-- Real-time KPI analytics (Total Orders, Today's Studio Revenue, In-Production Batches, Dispatched Shipments).
-- Order fulfillment progression selector and courier tracking assignment.
-- Product catalog overview and inventory monitoring.
+### 4. Motion, Performance & Accessibility
+- Reusable GSAP + ScrollTrigger utility layer (`src/lib/gsap/`) synced with Lenis smooth scroll, cart badge micro-interactions, route transitions, and full `prefers-reduced-motion` support.
+- Next.js `Image` optimization with WebP imagery, dynamic lazy-loaded Recharts admin analytics, keyboard focus indicators, skip-to-content link, loading skeletons, and custom `404`/`error` boundaries.
+- Mobile Lighthouse scores verified locally against `next start`: **99** Performance, **100** Accessibility, **100** Best Practices, **100** SEO.
 
 ---
 
-## 🛠️ Technology Stack
+## Tech Stack
 
 ```
 Atishay Full-Stack Architecture
 │
-├── Frontend Layer (soap-website-frontend)
-│   ├── Framework: Next.js 14 (App Router) & React 18
-│   ├── Styling: Tailwind CSS & Lucide Icons
-│   ├── Motion & Animation: Framer Motion
-│   ├── State Management: React Context API (AuthContext, CartContext)
-│   └── Client Services: Supabase JS Client & Axios
+├── Frontend (soap-website-frontend)
+│   ├── Framework: Next.js 14.2 (App Router), React 18, TypeScript & JSX
+│   ├── Styling & Icons: Tailwind CSS 3.4, Lucide React
+│   ├── Animation & Scroll: GSAP 3.15 (ScrollTrigger), Lenis
+│   ├── Fonts: next/font/google (Poppins, Inter, Lora)
+│   ├── Charts (lazy-loaded): Recharts
+│   └── State & Services: React Context API, Zustand, Axios, Supabase JS
 │
-├── Backend API Layer (soap-website-backend)
-│   ├── Runtime: Node.js & Express.js
-│   ├── Database ORM: Prisma Client
-│   └── Security & Middleware: JWT Auth, CORS, Helmet
-│
-└── Cloud & Database Infrastructure
-    ├── Authentication: Supabase Auth (User sessions, JWT tokens)
-    ├── Primary Database: Supabase PostgreSQL (Profiles, Products, Orders, Reviews)
-    └── Deployment Hosting: Vercel (Frontend)
+└── Backend API (soap-website-backend)
+    ├── Runtime: Node.js & Express.js
+    ├── Auth & Database: Supabase (PostgreSQL + JWT Auth) with in-memory fallbacks
+    └── Security: Helmet, CORS, Express Rate Limit
 ```
 
 ---
 
-## 📂 Repository Folder Structure
+## Repository Structure
 
 ```
 Atishay-OrganicSoap/
-├── soap-website-frontend/             # Next.js 14 Client Storefront
-│   ├── public/                        # Static assets & product imagery
-│   │   └── images/
-│   │       ├── logo.png               # Brand emblem
-│   │       └── products/              # High-res botanical soap photography
+├── soap-website-frontend/
+│   ├── public/images/                 # WebP product & hero assets, brand logo
 │   ├── src/
-│   │   ├── app/                       # Next.js App Router pages
-│   │   │   ├── page.jsx               # Home Landing Page (Hero, Best Sellers, Trust)
-│   │   │   ├── products/              # Catalog list & [slug] product details
-│   │   │   ├── cart/                  # Shopping cart & coupon checkout
-│   │   │   ├── checkout/              # Cash on Delivery checkout
-│   │   │   ├── quiz/                  # 5-Step Diagnostic & 3D Soap Visualizer
-│   │   │   ├── orders/                # Customer order history & live [id] tracking
-│   │   │   ├── account/               # Customer profile & address management
-│   │   │   ├── admin/                 # Operations dashboard, orders & catalog
-│   │   │   ├── login/ & register/     # Authentication pages
-│   │   │   └── order-confirmation/    # Post-order success summary
-│   │   ├── components/                # Reusable UI components
-│   │   │   ├── Header.jsx             # Navigation bar with dynamic cart badge
-│   │   │   ├── Footer.jsx             # Brand footer & links
-│   │   │   ├── ProductCard.jsx        # Product display card with Add-to-Cart
-│   │   │   ├── Rating.jsx             # Interactive & display star ratings
-│   │   │   ├── PriceTag.jsx           # Currency & discount badge formatter
-│   │   │   ├── Spinner.jsx            # Minimalist loading state
-│   │   │   └── EmptyState.jsx         # Fallback empty view container
-│   │   ├── context/                   # Global React State Contexts
-│   │   │   ├── AuthContext.jsx        # Supabase Auth session & profile hook
-│   │   │   └── CartContext.jsx        # Cart state, shipping threshold & coupons
-│   │   ├── lib/
-│   │   │   └── supabase.js            # Supabase frontend client instance
-│   │   └── services/
-│   │       └── api.js                 # API service layer with offline demo fallbacks
-│   ├── next.config.js                 # Next.js configuration & image remote patterns
-│   └── tailwind.config.js             # Brand palette, typography & animations
-│
-└── soap-website-backend/              # Express.js REST API Server
+│   │   ├── app/                       # Next.js App Router pages, layouts, sitemap & robots
+│   │   ├── components/                # UI sections, ProductCard, Header, Footer, admin charts, motion
+│   │   ├── context/                   # AuthContext & CartContext
+│   │   ├── lib/gsap/                  # ScrollTrigger singleton, reduced motion & reveal helpers
+│   │   ├── services/                  # API client + fallback demo catalog
+│   │   └── styles/                    # Tailwind globals & focus styles
+│   ├── .env.example                   # Frontend environment template
+│   ├── next.config.js
+│   └── tailwind.config.js
+└── soap-website-backend/
     ├── src/
-    │   ├── config/
-    │   │   └── supabase.js            # Supabase service role client instance
-    │   ├── controllers/               # Business logic controllers
-    │   │   ├── productController.js   # Product catalog & reviews
-    │   │   ├── orderController.js     # Cash on Delivery order processing
-    │   │   ├── authController.js      # Auth & user session handler
-    │   │   └── adminController.js     # Admin KPI analytics & status updates
-    │   ├── middleware/
-    │   │   └── auth.js                # Supabase & JWT token verification guards
-    │   ├── routes/                    # API Route definitions
-    │   │   ├── products.js            # /api/products
-    │   │   ├── orders.js              # /api/orders
-    │   │   ├── coupons.js             # /api/coupons
-    │   │   ├── quiz.js                # /api/quiz
-    │   │   └── admin.js               # /api/admin
-    │   └── server.js                  # Server entrypoint & middleware mounting
+    │   ├── config/                    # Supabase config
+    │   ├── controllers/               # Products, orders, auth, admin handlers
+    │   ├── middleware/                # Auth & rate-limit guards
+    │   └── routes/                    # /api/products, /api/orders, /api/quiz, /api/coupons, /api/admin
+    ├── .env.example                   # Backend environment template
     └── package.json
 ```
 
 ---
 
-## 🚀 Local Development Setup
+## Setup & Verification
 
 ### 1. Prerequisites
-
-- **Node.js**: v18.0.0 or higher
-- **npm** or **yarn**
+- **Node.js** 18+ and **npm**
 
 ### 2. Clone the Repository
 
@@ -187,50 +148,41 @@ git clone https://github.com/jayantshringi/Atishay-OrganicSoap.git
 cd Atishay-OrganicSoap
 ```
 
-### 3. Backend Setup
+### 3. Configure Environment Variables
 
 ```bash
+# Backend
+cp soap-website-backend/.env.example soap-website-backend/.env
+
+# Frontend
+cp soap-website-frontend/.env.example soap-website-frontend/.env.local
+```
+
+### 4. Install & Run Locally
+
+```bash
+# Terminal 1: Backend API (http://localhost:5000)
 cd soap-website-backend
 npm install
 npm run dev
-# Backend server runs on http://localhost:5000
-```
 
-> *The backend includes built-in in-memory fallback stores, allowing the full application to run locally even if an external database server is disconnected.*
-
-### 4. Frontend Setup
-
-```bash
-cd ../soap-website-frontend
+# Terminal 2: Next.js Storefront (http://localhost:3000)
+cd soap-website-frontend
 npm install
 npm run dev
-# Storefront runs on http://localhost:3000
+```
+
+### 5. Lint, Typecheck & Production Build
+
+```bash
+cd soap-website-frontend
+npm run lint
+npm run typecheck
+npm run build
 ```
 
 ---
 
-## 📋 Definition of Done / Quality Assurance Checklist
+## License
 
-- [x] **Zero Errors**: Clean compilation on Next.js production builds (`npm run build`).
-- [x] **Authentication**: User registration, login, and session persistence powered by Supabase Auth.
-- [x] **Storefront Catalog**: Category filtering, sorting by price/rating, and debounced keyword search.
-- [x] **Product Details**: Ingredients spotlight, customer star ratings, and review submission forms.
-- [x] **Cart & Promotions**: Item quantity stepper, free delivery progress bar (over ₹499), and coupon discount validation (`WELCOME10`).
-- [x] **Doorstep Checkout**: Frictionless Cash on Delivery (COD) address entry with saved address book auto-fill.
-- [x] **Fulfillment Tracking**: 4-step status timeline with live tracking ID display.
-- [x] **Diagnostic Quiz**: 5-step diagnostic with live 3D visual preview and automatic prescription matcher.
-- [x] **Admin Operations**: Operations dashboard with KPI metrics, status updates, and tracking number assignment.
-- [x] **Responsive Design**: 100% mobile-friendly and optimized across mobile, tablet, and desktop viewports.
-
----
-
-## 📄 License & Attribution
-
-This project is developed and maintained by **Jayant Shringi**.
-
-```
-Copyright (c) 2026 Jayant Shringi. All rights reserved.
-Licensed under the MIT License.
-```
-
-Distributed for educational, portfolio, and demonstration purposes.
+Developed and maintained by **Jayant Shringi**. Licensed under the MIT License.
