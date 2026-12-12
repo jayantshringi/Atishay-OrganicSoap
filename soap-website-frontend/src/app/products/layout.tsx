@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Shop Organic Soaps | Atishay Organic Skincare',
+    default: 'Shop Organic Soaps',
     template: '%s | Atishay Organic Skincare',
   },
   description:

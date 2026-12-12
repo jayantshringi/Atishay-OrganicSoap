@@ -155,11 +155,13 @@ export default function Header() {
             ref={desktopCartRef}
             href="/cart"
             className="relative p-2 rounded-large text-charcoal hover:text-primary hover:bg-cream border border-transparent hover:border-primary/15 transition flex items-center justify-center"
-            aria-label={`Shopping Cart (${itemCount} items)`}
           >
             <ShoppingBag className="w-5 h-5" aria-hidden="true" />
+            <span className="sr-only">
+              {itemCount > 0 ? 'Shopping Cart items: ' : 'Shopping Cart (empty)'}
+            </span>
             {itemCount > 0 && (
-              <span aria-hidden="true" className="absolute -top-1 -right-1 bg-secondary text-charcoal font-poppins font-bold text-[10px] w-5 h-5 rounded-full flex items-center justify-center shadow-subtle">
+              <span className="absolute -top-1 -right-1 bg-secondary text-charcoal font-poppins font-bold text-[10px] w-5 h-5 rounded-full flex items-center justify-center shadow-subtle">
                 {itemCount}
               </span>
             )}
@@ -286,11 +288,13 @@ export default function Header() {
             ref={mobileCartRef}
             href="/cart"
             className="relative p-2 rounded-large text-charcoal hover:text-primary bg-white border border-primary/15 flex items-center justify-center"
-            aria-label={`Shopping Cart (${itemCount} items)`}
           >
             <ShoppingBag className="w-5 h-5" aria-hidden="true" />
+            <span className="sr-only">
+              {itemCount > 0 ? 'Shopping Cart items: ' : 'Shopping Cart (empty)'}
+            </span>
             {itemCount > 0 && (
-              <span aria-hidden="true" className="absolute -top-1 -right-1 bg-secondary text-charcoal font-poppins font-bold text-[10px] w-4 h-4 rounded-full flex items-center justify-center shadow-subtle">
+              <span className="absolute -top-1 -right-1 bg-secondary text-charcoal font-poppins font-bold text-[10px] w-4 h-4 rounded-full flex items-center justify-center shadow-subtle">
                 {itemCount}
               </span>
             )}
