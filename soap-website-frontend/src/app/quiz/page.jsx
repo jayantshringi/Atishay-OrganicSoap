@@ -187,7 +187,7 @@ export default function QuizPage() {
     } else {
       setAnswers((prev) => ({
         ...prev,
-        [q.id]: optId,
+        [q.id]: Array.isArray(prev[q.id]) ? [optId] : optId,
       }));
     }
   };
@@ -325,7 +325,7 @@ export default function QuizPage() {
               {/* Options List */}
               <div className="space-y-3">
                 {q.options.map((opt) => {
-                  const isSelected = q.isMulti
+                  const isSelected = q.isMulti || Array.isArray(answers[q.id])
                     ? (answers[q.id] || []).includes(opt.id)
                     : answers[q.id] === opt.id;
 
