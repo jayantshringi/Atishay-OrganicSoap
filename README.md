@@ -29,10 +29,11 @@
 
 ---
 
-## Demo & Screenshots
+## Demo
 
-<!-- TODO: Replace with recorded storefront walkthrough GIF (Hero -> Skin Quiz -> Product Detail -> Cart) -->
-> **Demo GIF Placeholder**: `![Atishay Organic Storefront Walkthrough](./docs/demo.gif)` — *Add a short 10–15s recording of hero animations, the skin quiz transitions, and add-to-cart feedback here.*
+![App demo](docs/media/demo.gif)
+
+*Shown: hero entrance & scroll-triggered reveals, 5-step skin quiz transitions into personalized results, and add-to-cart feedback with live header cart badge update. [Watch full-quality video (MP4)](docs/media/demo.mp4)*
 
 | Home Hero & Motion Reveals | Botanical Catalog |
 | --- | --- |
